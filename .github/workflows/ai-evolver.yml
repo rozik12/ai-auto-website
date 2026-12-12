@@ -29,7 +29,7 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
           python3 - <<'EOF'
-          import os, sys, requests
+          import os, sys, time, requests
           from google import genai
 
           gemini_key = os.environ.get('GEMINI_API_KEY', '').strip()
@@ -48,13 +48,19 @@ jobs:
           MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite']
 
           def ask_gemini(text):
-              for model in MODELS:
-                  try:
-                      response = client.models.generate_content(model=model, contents=text)
-                      print('Gemini ответил, модель:', model)
-                      return response.text
-                  except Exception as e:
-                      print('Модель', model, 'не сработала:', e)
+              # При перегрузке (503) или лимите (429) ждём и пробуем ещё раз.
+              for attempt in range(4):
+                  for model in MODELS:
+                      try:
+                          response = client.models.generate_content(model=model, contents=text)
+                          print('Gemini ответил, модель:', model)
+                          return response.text
+                      except Exception as e:
+                          print('Модель', model, 'не сработала:', e)
+                  if attempt < 3:
+                      wait = 30 * (attempt + 1)
+                      print(f'Повтор через {wait} секунд...')
+                      time.sleep(wait)
               sys.exit('Gemini не ответил ни одной моделью, смотрите ошибки выше.')
 
           tz_text = ask_gemini(prompt)
