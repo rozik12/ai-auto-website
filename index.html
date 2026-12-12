@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Rivera — Staff Software Engineer & Solutions Architect</title>
+  <meta name="description" content="Portfolio of Alex Rivera, Staff Software Engineer specializing in distributed systems, high-load architecture, and reactive web applications.">
+  <meta name="theme-color" content="#090a0f">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alex Rivera — Staff Software Engineer & Solutions Architect">
+  <meta property="og:description" content="Building scalable web experiences & cloud architectures with sub-second performance.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <!-- Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN with configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bgDark: '#090A0F',
+            surfaceDark: 'rgba(255, 255, 255, 0.03)',
+            surfaceBorder: 'rgba(255, 255, 255, 0.08)',
+            cyanAccent: '#00F0FF',
+            cyanGlow: 'rgba(0, 240, 255, 0.15)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Prevent FOUC */
+    :root {
+      color-scheme: dark;
+    }
+    html.light {
+      color-scheme: light;
+    }
+    
+    .glassmorphism {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.03);
+    }
+
+    /* Scroll reveal utility */
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-node.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090a0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+  </style>
+
+  <!-- Prevent Theme Switch Flash -->
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
+    }
+  </script>
+</head>
+<body class="bg-bgDark text-[#F3F4F6] font-sans antialiased selection:bg-cyanAccent selection:text-black min-h-screen relative overflow-x-hidden transition-colors duration-300 dark:bg-[#090A0F] dark:text-[#F3F4F6] light:bg-[#FAFAFA] light:text-[#111827]">
+
+  <!-- Fixed Interactive Background Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 w-full glassmorphism bg-[#090A0F]/80 dark:bg-[#090A0F]/80 light:bg-[#FFFFFF]/80 border-b border-surfaceBorder transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo / Monogram -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent rounded-lg p-1" aria-label="Alex Rivera Homepage">
+        <svg class="w-10 h-10 transition-transform duration-300 group-hover:rotate-12" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#00F0FF" fill-opacity="0.1"/>
+          <path d="M12 28L20 12L28 28M15.5 22H24.5" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" stroke="#00F0FF" stroke-opacity="0.3"/>
+        </svg>
+        <span class="font-mono font-bold text-lg tracking-wider hidden sm:inline-block">AR.SYS<span class="text-cyanAccent">()</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400 dark:text-gray-400 light:text-gray-600">
+        <a href="#about" class="hover:text-cyanAccent dark:hover:text-cyanAccent light:hover:text-black transition-colors">About</a>
+        <a href="#stack" class="hover:text-cyanAccent dark:hover:text-cyanAccent light:hover:text-black transition-colors">Stack</a>
+        <a href="#projects" class="hover:text-cyanAccent dark:hover:text-cyanAccent light:hover:text-black transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-cyanAccent dark:hover:text-cyanAccent light:hover:text-black transition-colors">Timeline</a>
+        <a href="#contact" class="hover:text-cyanAccent dark:hover:text-cyanAccent light:hover:text-black transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" class="w-10 h-10 rounded-xl flex items-center justify-center border border-surfaceBorder bg-surfaceDark hover:border-cyanAccent/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent" aria-label="Toggle theme">
+          <!-- Sun Icon -->
+          <svg id="sun-icon" class="w-5 h-5 hidden text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="moon-icon" class="w-5 h-5 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- CTA Resume -->
+        <a href="#contact" class="hidden sm:inline-flex items-center justify-center h-10 px-5 text-xs font-mono font-semibold uppercase tracking-wider text-black bg-cyanAccent hover:bg-[#38f8ff] rounded-lg transition-all shadow-[0_0_20px_rgba(0,240,255,0.25)] hover:shadow-[0_0_30px_rgba(0,240,255,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          Contact Me
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- 3.2. HERO SECTION -->
+    <section id="hero" class="min-h-[calc(100vh-5rem)] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto text-center reveal-node">
+        
+        <!-- Status Indicator -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono mb-8">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-slow"></span>
+          <span>AVAILABLE FOR NEW OPPORTUNITIES</span>
+        </div>
+
+        <!-- H1 -->
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white dark:text-white light:text-gray-900 leading-[1.1] mb-6">
+          Architecting resilient <br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanAccent via-sky-400 to-indigo-400">cloud systems & digital products</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="max-w-2xl mx-auto text-lg sm:text-xl text-gray-400 dark:text-gray-400 light:text-gray-600 mb-10 leading-relaxed font-normal">
+          Staff Software Engineer with 9+ years of expertise spanning real-time edge processing, robust distributed services, and micro-frontend architectures.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 text-sm font-semibold text-black bg-cyanAccent hover:bg-[#38f8ff] rounded-xl transition-all shadow-lg hover:shadow-cyanAccent/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent">
+            Explore Selected Projects
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 text-sm font-medium text-gray-300 dark:text-gray-300 light:text-gray-700 hover:text-white border border-surfaceBorder bg-surfaceDark hover:bg-white/5 rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            Review GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.3. BENTO GRID (ABOUT, METRICS, STACK) -->
+    <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-surfaceBorder/40">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="text-center md:text-left mb-16 reveal-node">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyanAccent mb-2">Core Foundations</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white dark:text-white light:text-gray-900 tracking-tight">Engineering Mindset & Stack</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+          <!-- Block 1: Philosophy (Span 2 cols) -->
+          <div class="md:col-span-2 rounded-2xl border border-surfaceBorder bg-surfaceDark dark:bg-surfaceDark light:bg-white p-8 relative overflow-hidden reveal-node">
+            <div class="absolute -right-16 -top-16 w-48 h-48 bg-cyanAccent/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="font-mono text-xs text-cyanAccent mb-4">// 01. PHILOSOPHY</div>
+            <h3 class="text-xl sm:text-2xl font-bold mb-4 text-white dark:text-white light:text-gray-900">Zero-fluff, mechanically sympathetic architecture</h3>
+            <p class="text-gray-400 dark:text-gray-400 light:text-gray-600 leading-relaxed mb-6 font-normal">
+              Software is best judged by how effortlessly it fails gracefully and scales monotonically. I specialize in turning high-concurrency bottlenecks into decoupled, observable systems built on strict typing and asynchronous events.
+            </p>
+            <div class="font-mono text-xs text-gray-500">
+              $ ping -c 1 core.production &rarr; 0% packet loss, 12ms RTT
+            </div>
+          </div>
+
+          <!-- Block 2: Key Metrics -->
+          <div class="rounded-2xl border border-surfaceBorder bg-surfaceDark dark:bg-surfaceDark light:bg-white p-8 flex flex-col justify-between reveal-node">
+            <div class="font-mono text-xs text-cyanAccent mb-4">// 02. HARD METRICS</div>
+            <div class="space-y-6">
+              <div>
+                <span class="text-4xl font-mono font-bold text-white dark:text-white light:text-gray-900">9+</span>
+                <p class="text-xs uppercase tracking-wider text-gray-400 mt-1">Years Building Scale</p>
+              </div>
+              <div>
+                <span class="text-4xl font-mono font-bold text-white dark:text-white light:text-gray-900">99.99%</span>
+                <p class="text-xs uppercase tracking-wider text-gray-400 mt-1">Uptime Maintained</p>
+              </div>
+              <div>
+                <span class="text-4xl font-mono font-bold text-cyanAccent">&lt;100ms</span>
+                <p class="text-xs uppercase tracking-wider text-gray-400 mt-1">Global Edge P99</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 4: Current Focus -->
+          <div class="rounded-2xl border border-surfaceBorder bg-surfaceDark dark:bg-surfaceDark light:bg-white p-8 reveal-node flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs text-cyanAccent mb-4">// 03. CURRENT FOCUS</div>
+              <h3 class="text-lg font-bold mb-3 text-white dark:text-white light:text-gray-900">WASM & Rust at the Edge</h3>
+              <p class="text-sm text-gray-400 dark:text-gray-400 light:text-gray-600 leading-relaxed">
+                Compiling high-throughput stream pipelines to WebAssembly runtimes inside Cloudflare Workers and Fastly Compute.
+              </p>
+            </div>
+            <div class="mt-6 inline-flex items-center gap-2 text-xs font-mono text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Active Research Lab
+            </div>
+          </div>
+
+          <!-- Block 3: Interactive Tech Stack (Span full width) -->
+          <div id="stack" class="md:col-span-3 lg:col-span-4 rounded-2xl border border-surfaceBorder bg-surfaceDark dark:bg-surfaceDark light:bg-white p-8 reveal-node">
+            <div class="font-mono text-xs text-cyanAccent mb-6">// 04. PRODUCTION ECOSYSTEM</div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              
+              <!-- Stack Col 1 -->
+              <div class="space-y-3">
+                <h4 class="text-xs uppercase tracking-wider font-mono text-gray-300 dark:text-gray-300 light:text-gray-700">Frontend / Client</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">TypeScript</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">React/Next.js</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">TailwindCSS</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">WebSockets</span>
+                </div>
+              </div>
+
+              <!-- Stack Col 2 -->
+              <div class="space-y-3">
+                <h4 class="text-xs uppercase tracking-wider font-mono text-gray-300 dark:text-gray-300 light:text-gray-700">Backend Systems</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">Go (Golang)</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">Node.js</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">Rust</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">gRPC / Protobuf</span>
+                </div>
+              </div>
+
+              <!-- Stack Col 3 -->
+              <div class="space-y-3">
+                <h4 class="text-xs uppercase tracking-wider font-mono text-gray-300 dark:text-gray-300 light:text-gray-700">Storage & Streams</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">PostgreSQL</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">Redis</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">Apache Kafka</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">ClickHouse</span>
+                </div>
+              </div>
+
+              <!-- Stack Col 4 -->
+              <div class="space-y-3">
+                <h4 class="text-xs uppercase tracking-wider font-mono text-gray-300 dark:text-gray-300 light:text-gray-700">Cloud & Ops</h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">Kubernetes</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">Terraform</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">AWS Lambda</span>
+                  <span class="px-3 py-1 rounded-md text-xs font-mono border border-surfaceBorder bg-white/5">Docker</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.4. FEATURED PROJECTS -->
+    <section id="projects" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-surfaceBorder/40">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 reveal-node">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyanAccent mb-2">Portfolio</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white dark:text-white light:text-gray-900 tracking-tight">Featured Engineering Works</h2>
+          </div>
+          <p class="text-sm font-mono text-gray-400 mt-4 md:mt-0">Showcasing sub-second systems & production delivery</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
+          <!-- Project 1 -->
+          <article class="project-card rounded-2xl border border-surfaceBorder bg-surfaceDark dark:bg-surfaceDark light:bg-white overflow-hidden transition-all duration-300 hover:border-cyanAccent/40 reveal-node">
+            <div class="aspect-video w-full overflow-hidden bg-gray-900 relative">
+              <img 
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" 
+                alt="AetherMetrics Realtime Analytics Dashboard" 
+                class="project-img w-full h-full object-cover transition-transform duration-500 will-change-transform"
+                width="1000"
+                height="562"
+                loading="lazy"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-bgDark via-transparent to-transparent opacity-80"></div>
+            </div>
+
+            <div class="p-8">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/20">Go</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white/5 text-gray-300 border border-surfaceBorder">Apache Kafka</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white/5 text-gray-300 border border-surfaceBorder">ClickHouse</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white/5 text-gray-300 border border-surfaceBorder">React</span>
+              </div>
+              <h3 class="text-2xl font-bold text-white dark:text-white light:text-gray-900 mb-2">AetherMetrics — Real-Time Telemetry Engine</h3>
+              <p class="text-gray-400 dark:text-gray-400 light:text-gray-600 text-sm leading-relaxed mb-6">
+                Engineered an event aggregation pipeline processing 250,000 writes/second. Replaced legacy ElasticSearch nodes with ClickHouse, decreasing cluster compute costs by 68% while delivering p99 query latency under 80ms.
+              </p>
+              
+              <div class="flex items-center gap-4 text-sm font-medium">
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-cyanAccent hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-cyanAccent" aria-label="Visit Live Demo of AetherMetrics">
+                  <span>Live Production</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-gray-400 hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-gray-400" aria-label="View Source code for AetherMetrics on GitHub">
+                  <span>Source Code</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card rounded-2xl border border-surfaceBorder bg-surfaceDark dark:bg-surfaceDark light:bg-white overflow-hidden transition-all duration-300 hover:border-cyanAccent/40 reveal-node">
+            <div class="aspect-video w-full overflow-hidden bg-gray-900 relative">
+              <img 
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80" 
+                alt="MeshGateway Edge Mesh Architecture" 
+                class="project-img w-full h-full object-cover transition-transform duration-500 will-change-transform"
+                width="1000"
+                height="562"
+                loading="lazy"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-bgDark via-transparent to-transparent opacity-80"></div>
+            </div>
+
+            <div class="p-8">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/20">Rust</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white/5 text-gray-300 border border-surfaceBorder">WebAssembly</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white/5 text-gray-300 border border-surfaceBorder">gRPC</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-white/5 text-gray-300 border border-surfaceBorder">Envoy</span>
+              </div>
+              <h3 class="text-2xl font-bold text-white dark:text-white light:text-gray-900 mb-2">MeshGateway — Edge Zero-Trust Proxy</h3>
+              <p class="text-gray-400 dark:text-gray-400 light:text-gray-600 text-sm leading-relaxed mb-6">
+                Lightweight reverse proxy and auth sidecar designed in Rust. Compiles custom security filtering layers down to WASM modules, enforcing OAuth2/mTLS validations with zero memory leaks and sub-5ms overhead.
+              </p>
+              
+              <div class="flex items-center gap-4 text-sm font-medium">
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-cyanAccent hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-cyanAccent" aria-label="Visit Case Study for MeshGateway">
+                  <span>Architecture Docs</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-gray-400 hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-gray-400" aria-label="View Source code for MeshGateway on GitHub">
+                  <span>Repository</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.5. EXPERIENCE / TIMELINE -->
+    <section id="experience" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-surfaceBorder/40">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="text-center md:text-left mb-16 reveal-node">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyanAccent mb-2">Track Record</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white dark:text-white light:text-gray-900 tracking-tight">Work History & Impact</h2>
+        </div>
+
+        <div class="relative pl-6 sm:pl-8 border-l border-surfaceBorder space-y-12">
+          
+          <!-- Role 1 -->
+          <div class="relative reveal-node">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-cyanAccent border-4 border-bgDark"></span>
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
+              <h3 class="text-xl font-bold text-white dark:text-white light:text-gray-900">Staff Architect / Tech Lead &middot; NexusCloud</h3>
+              <time class="text-xs font-mono text-cyanAccent">2021 — PRESENT</time>
+            </div>
+            <p class="text-sm font-mono text-gray-400 mb-4">Core Cloud Infrastructure Division</p>
+            <ul class="space-y-2 text-sm text-gray-400 dark:text-gray-400 light:text-gray-600 list-disc list-inside leading-relaxed font-normal">
+              <li>Led an architecture guild of 24 engineers migrating monolithic billing to event-driven Go microservices.</li>
+              <li>Designed and executed multi-region active-active failover on AWS, eliminating $1.2M annual downtime risk.</li>
+              <li>Championed internal developer platform (IDP) adopted by 180+ developers, decreasing deployment times by 40%.</li>
+            </ul>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="relative reveal-node">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-600 border-4 border-bgDark"></span>
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
+              <h3 class="text-xl font-bold text-white dark:text-white light:text-gray-900">Senior Fullstack Engineer &middot; PulseScale Inc.</h3>
+              <time class="text-xs font-mono text-gray-400">2018 — 2021</time>
+            </div>
+            <p class="text-sm font-mono text-gray-400 mb-4">Enterprise App Modernization</p>
+            <ul class="space-y-2 text-sm text-gray-400 dark:text-gray-400 light:text-gray-600 list-disc list-inside leading-relaxed font-normal">
+              <li>Architected real-time stock and telemetry tracking visualizer handling 40,000 concurrent WebSocket sessions.</li>
+              <li>Refactored critical frontend bundles, cutting LCP from 3.8s to 0.9s across modern devices.</li>
+              <li>Mentored 8 mid-level engineers to senior promotions via rigorous design review cohorts.</li>
+            </ul>
+          </div>
+
+          <!-- Role 3 -->
+          <div class="relative reveal-node">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-700 border-4 border-bgDark"></span>
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
+              <h3 class="text-xl font-bold text-white dark:text-white light:text-gray-900">Systems Software Engineer &middot; CyberLab Systems</h3>
+              <time class="text-xs font-mono text-gray-400">2015 — 2018</time>
+            </div>
+            <p class="text-sm font-mono text-gray-400 mb-4">Network Protocols Team</p>
+            <ul class="space-y-2 text-sm text-gray-400 dark:text-gray-400 light:text-gray-600 list-disc list-inside leading-relaxed font-normal">
+              <li>Implemented high-load custom packet parsers in C/Go with memory bounded allocation patterns.</li>
+              <li>Authored continuous testing harnesses ensuring zero network regressions across automated CI pipes.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.6. CONTACT & FOOTER -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-surfaceBorder/40">
+      <div class="max-w-4xl mx-auto text-center reveal-node">
+        
+        <p class="font-mono text-xs uppercase tracking-widest text-cyanAccent mb-3">Initiate Connection</p>
+        <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-white dark:text-white light:text-gray-900 mb-6">
+          Have a system in mind? <br>Let’s talk architecture.
+        </h2>
+        <p class="text-gray-400 dark:text-gray-400 light:text-gray-600 mb-10 max-w-xl mx-auto">
+          Currently open for select Staff/Principal engineering roles, strategic consulting, or high-scale advisory work.
+        </p>
+
+        <!-- Interactive Email Copy Button -->
+        <div class="relative inline-block mb-14">
+          <button 
+            id="copy-email-btn"
+            type="button"
+            class="group inline-flex items-center gap-3 px-6 py-4 rounded-xl border border-surfaceBorder bg-surfaceDark dark:bg-surfaceDark light:bg-gray-100 hover:border-cyanAccent/60 text-lg font-mono font-medium text-white dark:text-white light:text-gray-900 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent"
+            aria-label="Copy email address to clipboard"
+          >
+            <span id="email-text">alex.rivera.devops@gmail.com</span>
+            <svg class="w-5 h-5 text-gray-400 group-hover:text-cyanAccent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+          </button>
+          
+          <!-- Tooltip notification -->
+          <div id="copy-tooltip" class="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1 bg-cyanAccent text-black text-xs font-mono font-bold rounded shadow-lg pointer-events-none opacity-0 transition-opacity duration-200">
+            Copied to clipboard!
+          </div>
+        </div>
+
+        <!-- Social Connections -->
+        <div class="flex items-center justify-center gap-6 mb-16">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl border border-surfaceBorder bg-surfaceDark flex items-center justify-center text-gray-400 hover:text-cyanAccent hover:border-cyanAccent/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent" aria-label="GitHub Profile">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl border border-surfaceBorder bg-surfaceDark flex items-center justify-center text-gray-400 hover:text-cyanAccent hover:border-cyanAccent/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent" aria-label="LinkedIn Profile">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl border border-surfaceBorder bg-surfaceDark flex items-center justify-center text-gray-400 hover:text-cyanAccent hover:border-cyanAccent/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent" aria-label="Telegram Profile">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.943z"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-8 border-t border-surfaceBorder/40 text-center text-xs font-mono text-gray-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2025 Alex Rivera. All rights reserved.</p>
+      <p class="flex items-center gap-2">
+        <span>Designed &amp; Built with clean code</span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-cyanAccent"></span>
+        <span>HTML5 &bull; Tailwind &bull; Vanilla JS</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- MINIMAL JAVASCRIPT: THEME TOGGLE, OBSERVER, CANVAS, COPY -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // 1. Dark/Light Theme Switching
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const sunIcon = document.getElementById('sun-icon');
+      const moonIcon = document.getElementById('moon-icon');
+
+      function updateThemeIcons(isLight) {
+        if (isLight) {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+      }
+
+      // Sync init state
+      const isInitiallyLight = document.documentElement.classList.contains('light');
+      updateThemeIcons(isInitiallyLight);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isCurrentLight = document.documentElement.classList.contains('light');
+        if (isCurrentLight) {
+          document.documentElement.classList.remove('light');
+          document.documentElement.classList.add('dark');
+          localStorage.setItem('theme', 'dark');
+          updateThemeIcons(false);
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+          localStorage.setItem('theme', 'light');
+          updateThemeIcons(true);
+        }
+      });
+
+      // 2. Intersection Observer for Scroll Animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal-node').forEach(node => {
+        revealObserver.observe(node);
+      });
+
+      // 3. Email Clipboard Copy
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyTooltip = document.getElementById('copy-tooltip');
+      const emailText = document.getElementById('email-text').innerText;
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(emailText);
+          copyTooltip.classList.remove('opacity-0');
+          setTimeout(() => {
+            copyTooltip.classList.add('opacity-0');
+          }, 2000);
+        } catch (err) {
+          console.error('Failed to copy email:', err);
+        }
+      });
+
+      // 4. Lightweight Generative Particle Canvas
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      const particles = [];
+      const particleCount = Math.min(Math.floor(window.innerWidth / 20), 45);
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.4;
+          this.vy = (Math.random() - 0.5) * 0.4;
+          this.radius = Math.random() * 1.5 + 0.5;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0) this.x = width;
+          if (this.x > width) this.x = 0;
+          if (this.y < 0) this.y = height;
+          if (this.y > height) this.y = 0;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = '#00F0FF';
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      function renderCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        
+        // Draw links
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < 140) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(0, 240, 255, ${0.15 * (1 - dist / 140)})`;
+              ctx.stroke();
+            }
+          }
+        }
+
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+
+        requestAnimationFrame(renderCanvas);
+      }
+
+      renderCanvas();
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }, { passive: true });
+
+    });
+  </script>
+</body>
+</html>
