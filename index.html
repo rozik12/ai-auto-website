@@ -1,16 +1,51 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alex Morgan — Frontend Architect & UI/UX Enthusiast</title>
-    <meta name="description" content="High-performance web applications, modern UI/UX, and robust frontend architecture. Available for hire.">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="Alex Morgan — Frontend Architect">
-    <meta property="og:description" content="High-performance web applications and modern UI/UX.">
+    <title>Alex Morgan | Senior Full-Stack Engineer & Architect</title>
+    <meta name="description" content="Senior Full-stack Engineer specializing in scalable web architectures, modern cloud solutions, and reactive UI/UX designs.">
+    <meta name="keywords" content="Full-stack developer, software engineer, web development, React, Node.js, Next.js, TypeScript">
+    <meta name="author" content="Alex Morgan">
+
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://alexmorgan.dev/">
+    <meta property="og:title" content="Alex Morgan | Senior Full-Stack Engineer">
+    <meta property="og:description" content="I build high-performance web applications and digital experiences with modern cloud and UI technologies.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://alexmorgan.dev/">
+    <meta property="twitter:title" content="Alex Morgan | Senior Full-Stack Engineer">
+    <meta property="twitter:description" content="I build high-performance web applications and digital experiences.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Alex Morgan",
+      "jobTitle": "Lead Full-Stack Software Engineer",
+      "url": "https://alexmorgan.dev",
+      "sameAs": [
+        "https://github.com",
+        "https://linkedin.com",
+        "https://twitter.com"
+      ],
+      "knowsAbout": ["JavaScript", "TypeScript", "React", "Node.js", "Python", "Docker", "AWS", "PostgreSQL"]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -19,22 +54,18 @@
             darkMode: 'class',
             theme: {
                 extend: {
-                    colors: {
-                        dark: '#0a0a0a',
-                        cardDark: '#121212',
-                        borderDark: '#222222',
-                    },
                     fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
-                    animation: {
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'marquee': 'marquee 25s linear infinite',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(0%)' },
-                            '100%': { transform: 'translateX(-50%)' }
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            accent: '#10b981'
                         }
                     }
                 }
@@ -42,415 +73,557 @@
         }
     </script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Anti-flicker dark mode script -->
+    <script>
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
 
     <style>
-        html {
-            scroll-behavior: smooth;
+        .mesh-gradient {
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
         }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+        .typewriter-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
         }
-        ::-webkit-scrollbar-track {
-            background: #0a0a0a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #222222;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #333333;
+        @keyframes blink {
+            50% { opacity: 0; }
         }
     </style>
 </head>
-<body class="bg-dark text-gray-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-white dark:bg-[#0f172a] text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 relative min-h-screen flex flex-col">
 
-    <!-- Header / Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-dark/80 border-b border-borderDark transition-colors duration-300">
+    <!-- Ambient Mesh Layer -->
+    <div class="fixed inset-0 mesh-gradient pointer-events-none z-0"></div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/70 dark:bg-[#0f172a]/70 border-b border-slate-200/50 dark:border-slate-800/80 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="text-xl font-bold tracking-tight bg-gradient-to-r from-indigo-400 to-rose-400 bg-clip-text text-transparent hover:opacity-85 transition-opacity">
-                AM.
+            <!-- Brand Logo -->
+            <a href="#" class="group flex items-center gap-2 font-mono font-bold text-xl tracking-tighter" aria-label="Alex Morgan Portfolio">
+                <span class="w-10 h-10 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:rotate-6">
+                    &lt;/&gt;
+                </span>
+                <span class="text-slate-900 dark:text-white tracking-tight">alex<span class="text-brand-500">.dev</span></span>
             </a>
 
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-400">
-                <a href="#about" class="hover:text-white transition-colors">About</a>
-                <a href="#projects" class="hover:text-white transition-colors">Projects</a>
-                <a href="#skills" class="hover:text-white transition-colors">Skills</a>
-                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Main Navigation">
+                <a href="#about" class="text-slate-600 hover:text-brand-600 dark:text-slate-400 dark:hover:text-white transition-colors">About</a>
+                <a href="#projects" class="text-slate-600 hover:text-brand-600 dark:text-slate-400 dark:hover:text-white transition-colors">Projects</a>
+                <a href="#skills" class="text-slate-600 hover:text-brand-600 dark:text-slate-400 dark:hover:text-white transition-colors">Skills</a>
+                <a href="#contact" class="text-slate-600 hover:text-brand-600 dark:text-slate-400 dark:hover:text-white transition-colors">Contact</a>
             </nav>
 
-            <div class="flex items-center space-x-4">
-                <!-- Theme Toggle -->
-                <button id="themeToggle" aria-label="Toggle Theme" class="p-2 rounded-full bg-borderDark/50 text-gray-300 hover:text-white transition-colors">
-                    <i class="fa-solid fa-moon text-sm" id="themeIcon"></i>
+            <!-- Actions / Switcher -->
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/50 transition-all" aria-label="Toggle dark mode">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                    </svg>
                 </button>
 
-                <!-- CTA Button -->
-                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full hover:from-indigo-600 hover:to-purple-700 transition-all shadow-lg shadow-indigo-500/20">
-                    Let's Talk
+                <!-- Desktop CTA -->
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-sm shadow-brand-500/20 hover:shadow-brand-500/30 active:scale-95 transition-all">
+                    Hire Me
                 </a>
 
-                <!-- Mobile Menu Button -->
-                <button id="menuBtn" aria-label="Toggle Menu" class="md:hidden p-2 text-gray-400 hover:text-white">
-                    <i class="fa-solid fa-bars text-xl"></i>
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300" aria-label="Open Navigation Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Nav Menu -->
-        <div id="mobileMenu" class="hidden md:hidden px-4 pt-2 pb-6 border-b border-borderDark bg-dark/95 backdrop-blur-md">
-            <div class="flex flex-col space-y-3">
-                <a href="#about" class="mobile-link text-gray-400 hover:text-white py-1">About</a>
-                <a href="#projects" class="mobile-link text-gray-400 hover:text-white py-1">Projects</a>
-                <a href="#skills" class="mobile-link text-gray-400 hover:text-white py-1">Skills</a>
-                <a href="#contact" class="mobile-link text-gray-400 hover:text-white py-1">Contact</a>
-            </div>
+        <!-- Mobile Menu Container -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md px-6 py-5 space-y-4">
+            <a href="#about" class="block text-slate-600 dark:text-slate-400 hover:text-brand-500 font-medium">About</a>
+            <a href="#projects" class="block text-slate-600 dark:text-slate-400 hover:text-brand-500 font-medium">Projects</a>
+            <a href="#skills" class="block text-slate-600 dark:text-slate-400 hover:text-brand-500 font-medium">Skills</a>
+            <a href="#contact" class="block text-slate-600 dark:text-slate-400 hover:text-brand-500 font-medium">Contact</a>
+            <a href="#contact" class="w-full inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-semibold text-white bg-brand-600">Hire Me</a>
         </div>
     </header>
 
-    <main>
+    <main class="relative z-10 flex-grow pt-20">
         <!-- Hero Section -->
-        <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-            <!-- Background Glow Gradients -->
-            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none"></div>
-            <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-purple-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+        <section class="min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16">
+            <div class="max-w-4xl mx-auto text-center space-y-8">
+                <!-- Status Tag -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 backdrop-blur text-xs font-medium text-slate-600 dark:text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span>Available for selected projects</span>
+                </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10 w-full">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    
-                    <div class="lg:col-span-7 text-center lg:text-left">
-                        <!-- Availability Badge -->
-                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-borderDark/60 border border-borderDark mb-6">
-                            <span class="relative flex h-2 w-2">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                            </span>
-                            <span class="text-xs font-medium text-gray-300">Available for hire</span>
-                        </div>
+                <!-- Main Heading & Typewriter -->
+                <div class="space-y-4">
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Hi, I'm <span id="typewriter" class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-indigo-400 typewriter-cursor"></span>
+                    </h1>
+                    <p class="text-xl sm:text-2xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto font-normal leading-relaxed">
+                        I build scalable web applications, robust cloud backends, and pixel-perfect digital experiences.
+                    </p>
+                </div>
 
-                        <!-- H1 Title -->
-                        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
-                            Hi, I'm Alex,<br>
-                            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-rose-400 bg-clip-text text-transparent">Frontend Architect</span> & UI/UX Enthusiast
-                        </h1>
+                <!-- Call to Actions -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                    <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-medium text-white bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-500/25 hover:-translate-y-0.5 transition-all">
+                        Explore Projects
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-medium text-slate-800 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Download CV
+                    </a>
+                </div>
 
-                        <!-- Subtitle -->
-                        <p class="text-lg sm:text-xl text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0 font-light">
-                            I craft high-performance, scalable web applications with pixel-perfection, cutting-edge tech stack, and exceptional user experience.
-                        </p>
-
-                        <!-- Dual CTA -->
-                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                            <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-base font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-600/30 group">
-                                View Projects
-                                <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-base font-medium text-gray-300 bg-borderDark/60 hover:bg-borderDark rounded-xl transition-all border border-borderDark">
-                                Download CV
-                                <i class="fa-solid fa-download ml-2"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Visual Hero Card / Avatar -->
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="relative w-72 h-72 sm:w-96 sm:h-96">
-                            <!-- Gradient Border Wrapper -->
-                            <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500 to-rose-500 rounded-3xl blur-md opacity-50 animate-pulse-slow"></div>
-                            <div class="relative w-full h-full bg-cardDark rounded-3xl border border-borderDark overflow-hidden flex items-center justify-center p-2">
-                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Alex Morgan" class="w-full h-full object-cover rounded-2xl filter grayscale contrast-125 hover:grayscale-0 transition-all duration-500" loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-
+                <!-- Social Proof & Icons -->
+                <div class="pt-8 flex items-center justify-center gap-6 text-slate-400 dark:text-slate-500">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="hover:text-slate-900 dark:hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="hover:text-slate-900 dark:hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+                    </a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter X Profile" class="hover:text-slate-900 dark:hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- Tech Stack Marquee -->
-        <section class="py-10 border-y border-borderDark bg-cardDark/30 overflow-hidden">
-            <div class="flex space-x-12 animate-marquee whitespace-nowrap text-gray-400 items-center">
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-brands fa-react text-cyan-400 text-2xl"></i><span>React / Next.js</span></div>
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-solid fa-code text-blue-500 text-2xl"></i><span>TypeScript</span></div>
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-solid fa-wind text-teal-400 text-2xl"></i><span>Tailwind CSS</span></div>
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-brands fa-node-js text-emerald-500 text-2xl"></i><span>Node.js</span></div>
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-brands fa-docker text-blue-400 text-2xl"></i><span>Docker</span></div>
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-brands fa-git-alt text-orange-500 text-2xl"></i><span>Git & CI/CD</span></div>
-                <!-- Duplicate for infinite effect seamless scroll -->
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-brands fa-react text-cyan-400 text-2xl"></i><span>React / Next.js</span></div>
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-solid fa-code text-blue-500 text-2xl"></i><span>TypeScript</span></div>
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-solid fa-wind text-teal-400 text-2xl"></i><span>Tailwind CSS</span></div>
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-brands fa-node-js text-emerald-500 text-2xl"></i><span>Node.js</span></div>
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-brands fa-docker text-blue-400 text-2xl"></i><span>Docker</span></div>
-                <div class="flex items-center space-x-3 text-lg font-semibold"><i class="fa-brands fa-git-alt text-orange-500 text-2xl"></i><span>Git & CI/CD</span></div>
+        <!-- Bento Grid: About Section -->
+        <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="mb-12">
+                <span class="text-brand-600 dark:text-brand-400 font-mono text-sm uppercase tracking-wider font-semibold">About Me</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Architecture, Performance, Precision.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Large Philosophy Card -->
+                <div class="md:col-span-2 lg:col-span-2 p-8 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Core Engineering Philosophy</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                            With 7+ years in production systems, I believe clean architecture, zero-latency feedback, and meticulous automated testing beat premature optimization every time. I translate ambitious business requirements into maintainable, rock-solid engineering ecosystems.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-200 dark:border-slate-800/80 flex items-center gap-4 text-xs font-mono text-slate-500">
+                        <span>Clean Code</span>•<span>Domain-Driven</span>•<span>Microservices</span>
+                    </div>
+                </div>
+
+                <!-- Status Card -->
+                <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Available
+                        </span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Work Status</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Open to select contracts, high-impact consulting, and architectural roles.</p>
+                    </div>
+                    <div class="mt-6">
+                        <span class="text-xs font-mono text-slate-400 block mb-1">Timezone Flexibility</span>
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-200">EU & US East Coast</span>
+                    </div>
+                </div>
+
+                <!-- Location & Clock Card -->
+                <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 hover:border-brand-500/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="text-3xl mb-4">📍</div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Berlin, Germany</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">UTC+1 (CET)</p>
+                    </div>
+                    <div class="mt-6 bg-white dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-mono text-slate-400 block">Local Time</span>
+                        <div id="local-clock" class="text-2xl font-mono font-bold text-brand-600 dark:text-brand-400 tracking-wider">--:--:--</div>
+                    </div>
+                </div>
+
+                <!-- Interests Card -->
+                <div class="md:col-span-3 lg:col-span-4 p-8 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Beyond the Terminal</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Mechanical keyboards, distributed systems literature, endurance cycling, specialty espresso.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-4 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Espresso ☕</span>
+                        <span class="px-4 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Gravel Bike 🚲</span>
+                        <span class="px-4 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Sci-Fi 📚</span>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- Featured Projects Section -->
-        <section id="projects" class="py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs uppercase tracking-widest text-indigo-400 font-semibold mb-3">Portfolio</h2>
-                <h3 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Featured Projects</h3>
-                <p class="text-gray-400 mt-4">A selection of recent applications, platforms, and interfaces I've built.</p>
+        <section id="projects" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brand-600 dark:text-brand-400 font-mono text-sm uppercase tracking-wider font-semibold">Portfolio</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Selected Works</h2>
+                </div>
+                <p class="text-sm text-slate-500 mt-2 md:mt-0 font-mono">Production apps built for scale & security</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <!-- Project Card 1 -->
-                <article class="bg-cardDark rounded-2xl border border-borderDark overflow-hidden group flex flex-col justify-between transition-all hover:border-gray-700">
+                <!-- Project 1 -->
+                <article class="group rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/10 transition-all duration-300 flex flex-col justify-between">
                     <div>
-                        <div class="relative aspect-video overflow-hidden bg-borderDark">
-                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" alt="SaaS Dashboard Analytics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <div class="relative h-64 w-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Telemetry Platform preview" width="800" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
-                        <div class="p-6">
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="px-2.5 py-1 text-xs font-medium bg-borderDark text-indigo-300 rounded-md">Next.js</span>
-                                <span class="px-2.5 py-1 text-xs font-medium bg-borderDark text-indigo-300 rounded-md">TypeScript</span>
-                                <span class="px-2.5 py-1 text-xs font-medium bg-borderDark text-indigo-300 rounded-md">Tailwind</span>
+                        <div class="p-8">
+                            <div class="flex gap-2 flex-wrap mb-4">
+                                <span class="px-2.5 py-1 text-xs font-mono rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 font-medium">Next.js 14</span>
+                                <span class="px-2.5 py-1 text-xs font-mono rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 font-medium">TypeScript</span>
+                                <span class="px-2.5 py-1 text-xs font-mono rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 font-medium">ClickHouse</span>
                             </div>
-                            <h4 class="text-xl font-semibold text-white mb-2">Nexus Analytics Platform</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed">
-                                High-performance analytics dashboard featuring real-time data visualization, custom widget builders, and role-based access control.
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">PulseAnalytics Engine</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                                Enterprise-scale telemetry processing 50M+ events/day with real-time distributed SQL queries and sub-second dashboards.
                             </p>
                         </div>
                     </div>
-                    <div class="px-6 pb-6 pt-2 flex items-center space-x-4 border-t border-borderDark/40 mt-4">
-                        <a href="#" class="inline-flex items-center text-sm font-medium text-white hover:text-indigo-400 transition-colors">
-                            Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 text-xs"></i>
+                    <div class="px-8 pb-8 flex items-center gap-4 pt-2">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                            <span>Source Code</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                         </a>
-                        <a href="#" class="inline-flex items-center text-sm font-medium text-gray-400 hover:text-white transition-colors">
-                            GitHub <i class="fa-brands fa-github ml-1.5 text-base"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project Card 2 -->
-                <article class="bg-cardDark rounded-2xl border border-borderDark overflow-hidden group flex flex-col justify-between transition-all hover:border-gray-700">
-                    <div>
-                        <div class="relative aspect-video overflow-hidden bg-borderDark">
-                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80" alt="E-Commerce Storefront" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                        </div>
-                        <div class="p-6">
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="px-2.5 py-1 text-xs font-medium bg-borderDark text-indigo-300 rounded-md">React</span>
-                                <span class="px-2.5 py-1 text-xs font-medium bg-borderDark text-indigo-300 rounded-md">Node.js</span>
-                                <span class="px-2.5 py-1 text-xs font-medium bg-borderDark text-indigo-300 rounded-md">PostgreSQL</span>
-                            </div>
-                            <h4 class="text-xl font-semibold text-white mb-2">Vortex E-Commerce Engine</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed">
-                                Scalable headless e-commerce frontend with lightning-fast page transitions, optimized checkout flow, and integrated Stripe payments.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 flex items-center space-x-4 border-t border-borderDark/40 mt-4">
-                        <a href="#" class="inline-flex items-center text-sm font-medium text-white hover:text-indigo-400 transition-colors">
-                            Live Demo <i class="fa-solid fa-arrow-up-right-from-square ml-1.5 text-xs"></i>
-                        </a>
-                        <a href="#" class="inline-flex items-center text-sm font-medium text-gray-400 hover:text-white transition-colors">
-                            GitHub <i class="fa-brands fa-github ml-1.5 text-base"></i>
+                        <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                            <span>Live Demo</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </a>
                     </div>
                 </article>
 
+                <!-- Project 2 -->
+                <article class="group rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/10 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-64 w-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Cybersecurity shield application" width="800" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex gap-2 flex-wrap mb-4">
+                                <span class="px-2.5 py-1 text-xs font-mono rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 font-medium">Rust</span>
+                                <span class="px-2.5 py-1 text-xs font-mono rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 font-medium">React</span>
+                                <span class="px-2.5 py-1 text-xs font-mono rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 font-medium">WebAssembly</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">CryptaGuard Protocol</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                                Zero-knowledge encrypted vault application designed for high-security credential sharing across distributed dev teams.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8 flex items-center gap-4 pt-2">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                            <span>Source Code</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                            <span>Case Study</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <!-- About & Skills Section -->
-        <section id="skills" class="py-28 bg-cardDark/30 border-t border-borderDark">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-                    
-                    <!-- Column 1: About Me -->
-                    <div class="lg:col-span-6 space-y-6">
-                        <div>
-                            <h2 class="text-xs uppercase tracking-widest text-indigo-400 font-semibold mb-3">Background</h2>
-                            <h3 class="text-3xl font-bold text-white tracking-tight">Driven by clean code & exceptional UX</h3>
-                        </div>
-                        <p class="text-gray-400 leading-relaxed font-light">
-                            With over 6 years of professional experience in web development, I specialize in bridging the gap between design and engineering. My philosophy centers on building performant, accessible, and maintainable applications that scale gracefully.
-                        </p>
-                        <p class="text-gray-400 leading-relaxed font-light">
-                            Whether working independently or leading cross-functional teams, I focus on continuous improvement, developer experience (DX), and delivering business value through technology.
-                        </p>
-                        <div class="pt-4 flex items-center space-x-6">
-                            <div>
-                                <span class="block text-3xl font-bold text-white">6+</span>
-                                <span class="text-sm text-gray-400">Years Experience</span>
-                            </div>
-                            <div class="w-px h-10 bg-borderDark"></div>
-                            <div>
-                                <span class="block text-3xl font-bold text-white">40+</span>
-                                <span class="text-sm text-gray-400">Completed Projects</span>
-                            </div>
-                            <div class="w-px h-10 bg-borderDark"></div>
-                            <div>
-                                <span class="block text-3xl font-bold text-white">100%</span>
-                                <span class="text-sm text-gray-400">Client Satisfaction</span>
-                            </div>
-                        </div>
-                    </div>
+        <!-- Tech Stack Section -->
+        <section id="skills" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-600 dark:text-brand-400 font-mono text-sm uppercase tracking-wider font-semibold">Capabilities</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Engineered with Modern Tech</h2>
+            </div>
 
-                    <!-- Column 2: Skills Categories -->
-                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        
-                        <!-- Skill Box 1 -->
-                        <div class="bg-cardDark p-6 rounded-2xl border border-borderDark">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-4">
-                                <i class="fa-solid fa-code text-lg"></i>
-                            </div>
-                            <h4 class="text-lg font-semibold text-white mb-2">Frontend</h4>
-                            <p class="text-sm text-gray-400 leading-relaxed">
-                                React, Next.js, TypeScript, Tailwind CSS, HTML5/CSS3, State Management (Zustand, Redux).
-                            </p>
-                        </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Frontend Column -->
+                <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="text-brand-500">⚛️</span> Frontend Architecture
+                    </h3>
+                    <ul class="space-y-4 text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <li class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                            <span>React / Next.js 14</span>
+                            <span class="text-xs font-mono text-brand-500">Expert</span>
+                        </li>
+                        <li class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                            <span>TypeScript</span>
+                            <span class="text-xs font-mono text-brand-500">Advanced</span>
+                        </li>
+                        <li class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                            <span>Tailwind CSS / PostCSS</span>
+                            <span class="text-xs font-mono text-brand-500">Proficient</span>
+                        </li>
+                    </ul>
+                </div>
 
-                        <!-- Skill Box 2 -->
-                        <div class="bg-cardDark p-6 rounded-2xl border border-borderDark">
-                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-4">
-                                <i class="fa-solid fa-server text-lg"></i>
-                            </div>
-                            <h4 class="text-lg font-semibold text-white mb-2">Backend</h4>
-                            <p class="text-sm text-gray-400 leading-relaxed">
-                                Node.js, Express, REST APIs, GraphQL, PostgreSQL, MongoDB, Redis.
-                            </p>
-                        </div>
+                <!-- Backend Column -->
+                <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="text-brand-500">⚡</span> Backend & Distributed
+                    </h3>
+                    <ul class="space-y-4 text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <li class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                            <span>Node.js / Express / NestJS</span>
+                            <span class="text-xs font-mono text-brand-500">Expert</span>
+                        </li>
+                        <li class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                            <span>PostgreSQL / Redis</span>
+                            <span class="text-xs font-mono text-brand-500">Advanced</span>
+                        </li>
+                        <li class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                            <span>GraphQL & gRPC</span>
+                            <span class="text-xs font-mono text-brand-500">Advanced</span>
+                        </li>
+                    </ul>
+                </div>
 
-                        <!-- Skill Box 3 -->
-                        <div class="bg-cardDark p-6 rounded-2xl border border-borderDark">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-4">
-                                <i class="fa-solid fa-cloud text-lg"></i>
-                            </div>
-                            <h4 class="text-lg font-semibold text-white mb-2">DevOps & Tools</h4>
-                            <p class="text-sm text-gray-400 leading-relaxed">
-                                Docker, Git, CI/CD pipelines, Vercel, AWS, Webpack / Vite, Jest / Playwright.
-                            </p>
-                        </div>
-
-                        <!-- Skill Box 4 -->
-                        <div class="bg-cardDark p-6 rounded-2xl border border-borderDark">
-                            <div class="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400 mb-4">
-                                <i class="fa-solid fa-pen-nib text-lg"></i>
-                            </div>
-                            <h4 class="text-lg font-semibold text-white mb-2">UI/UX Design</h4>
-                            <p class="text-sm text-gray-400 leading-relaxed">
-                                Figma, Design Systems, Wireframing, User Research, Accessibility (WCAG).
-                            </p>
-                        </div>
-
-                    </div>
-
+                <!-- Cloud & DevOps Column -->
+                <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+                        <span class="text-brand-500">☁️</span> DevOps & Cloud
+                    </h3>
+                    <ul class="space-y-4 text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <li class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                            <span>Docker / Kubernetes</span>
+                            <span class="text-xs font-mono text-brand-500">Advanced</span>
+                        </li>
+                        <li class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                            <span>AWS (ECS, Lambda, S3)</span>
+                            <span class="text-xs font-mono text-brand-500">Certified</span>
+                        </li>
+                        <li class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                            <span>CI/CD (GitHub Actions)</span>
+                            <span class="text-xs font-mono text-brand-500">Proficient</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <!-- Contact & Footer Section -->
-        <section id="contact" class="py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-2xl mx-auto bg-cardDark rounded-3xl border border-borderDark p-8 sm:p-12">
-                <div class="text-center mb-10">
-                    <h2 class="text-xs uppercase tracking-widest text-indigo-400 font-semibold mb-3">Get in Touch</h2>
-                    <h3 class="text-3xl font-bold text-white tracking-tight">Let's build something amazing together</h3>
-                    <p class="text-gray-400 mt-2 text-sm">Have a project in mind or want to discuss an opportunity? Drop a message below.</p>
+        <!-- Testimonials Section -->
+        <section class="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="p-8 sm:p-12 rounded-3xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800 text-center relative overflow-hidden">
+                <svg class="w-12 h-12 mx-auto text-brand-500/20 mb-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                <p class="text-lg sm:text-xl font-medium text-slate-800 dark:text-slate-200 leading-relaxed max-w-2xl mx-auto mb-6">
+                    "Alex delivered an entire architecture re-platform on time and without a minute of downtime. One of the sharpest engineers I have ever worked with."
+                </p>
+                <div class="flex items-center justify-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-slate-300 dark:bg-slate-700 flex items-center justify-center font-bold text-slate-700 dark:text-slate-300">EM</div>
+                    <div class="text-left">
+                        <div class="text-sm font-bold text-slate-900 dark:text-white">Elena Miller</div>
+                        <div class="text-xs text-slate-500">VP of Engineering at CloudScale</div>
+                    </div>
                 </div>
+            </div>
+        </section>
 
-                <form id="contactForm" class="space-y-6" onsubmit="handleFormSubmit(event)">
-                    <div>
-                        <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Your Name</label>
-                        <input type="text" id="name" required class="w-full bg-dark border border-borderDark rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition-colors placeholder:text-gray-600" placeholder="John Doe">
-                    </div>
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Your Email</label>
-                        <input type="email" id="email" required class="w-full bg-dark border border-borderDark rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition-colors placeholder:text-gray-600" placeholder="john@example.com">
-                    </div>
-                    <div>
-                        <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
-                        <textarea id="message" rows="4" required class="w-full bg-dark border border-borderDark rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition-colors placeholder:text-gray-600 resize-none" placeholder="Tell me about your project..."></textarea>
-                    </div>
-                    <button type="submit" class="w-full py-3.5 px-6 font-medium text-white bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl hover:from-indigo-600 hover:to-purple-700 transition-all shadow-lg shadow-indigo-500/20">
-                        Send Message
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-brand-600 dark:text-brand-400 font-mono text-sm uppercase tracking-wider font-semibold">Get in Touch</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Let's build something amazing together.</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-base">Have an idea or looking for high-tier engineering leadership? Send a message.</p>
+
+                <!-- Copy Email Quick Action -->
+                <div class="mt-6 flex items-center justify-center gap-2">
+                    <span class="font-mono text-sm px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 select-all" id="email-address">alex@morgan-engineering.dev</span>
+                    <button id="copy-email-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-xs font-semibold tracking-wide transition-all" aria-label="Copy Email">
+                        Copy Email
                     </button>
-                    <div id="formStatus" class="hidden text-center text-sm font-medium text-emerald-400 mt-2">
-                        Message sent successfully! I'll get back to you soon.
-                    </div>
-                </form>
+                </div>
+                <div id="copy-alert" class="text-xs font-medium text-emerald-500 mt-2 opacity-0 transition-opacity duration-300">Copied to clipboard!</div>
             </div>
+
+            <!-- Contact Form -->
+            <form id="contact-form" class="space-y-6 bg-slate-50 dark:bg-slate-900/60 p-8 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-900/5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Full Name</label>
+                        <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all placeholder:text-slate-400" placeholder="Jane Doe">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Work Email</label>
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all placeholder:text-slate-400" placeholder="jane@company.com">
+                    </div>
+                </div>
+                <div>
+                    <label for="message" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Message</label>
+                    <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all placeholder:text-slate-400 resize-none" placeholder="Tell me about your project, timeline, and goals..."></textarea>
+                </div>
+                <button type="submit" id="submit-btn" class="w-full py-4 rounded-xl font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-500/20 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                    <span>Send Message</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+                <div id="form-feedback" class="text-center text-sm font-medium hidden"></div>
+            </form>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-borderDark py-12 bg-dark">
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-[#0f172a]/50 py-10 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <p class="text-sm text-gray-500">
-                &copy; <span id="currentYear"></span> Alex Morgan. All rights reserved.
-            </p>
-            <div class="flex items-center space-x-6 text-gray-400">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-white transition-colors text-lg"><i class="fa-brands fa-github"></i></a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-white transition-colors text-lg"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="hover:text-white transition-colors text-lg"><i class="fa-brands fa-telegram"></i></a>
-                <a href="mailto:alex@example.com" aria-label="Email" class="hover:text-white transition-colors text-lg"><i class="fa-solid fa-envelope"></i></a>
+            <div class="text-sm text-slate-500">
+                &copy; <span id="current-year"></span> Alex Morgan. All rights reserved.
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="#about" class="text-xs text-slate-500 hover:text-brand-500 transition-colors">About</a>
+                <a href="#projects" class="text-xs text-slate-500 hover:text-brand-500 transition-colors">Projects</a>
+                <a href="#contact" class="text-xs text-slate-500 hover:text-brand-500 transition-colors">Contact</a>
+                <button id="back-to-top" class="text-xs font-mono text-slate-500 hover:text-brand-500 transition-colors flex items-center gap-1" aria-label="Scroll back to top">
+                    Back to Top ↑
+                </button>
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript -->
+    <!-- Interactive Client JavaScript -->
     <script>
-        // Set Current Year
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Current Year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
 
-        // Mobile Menu Toggle
-        const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+            // 2. Typewriter Effect
+            const phrases = ['Alex Morgan.', 'a Full-Stack Engineer.', 'a Cloud Architect.'];
+            let phraseIndex = 0;
+            let letterIndex = 0;
+            let isDeleting = false;
+            const typewriterEl = document.getElementById('typewriter');
 
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+            function type() {
+                const currentPhrase = phrases[phraseIndex];
+                if (isDeleting) {
+                    typewriterEl.textContent = currentPhrase.substring(0, letterIndex - 1);
+                    letterIndex--;
+                } else {
+                    typewriterEl.textContent = currentPhrase.substring(0, letterIndex + 1);
+                    letterIndex++;
+                }
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+                let speed = isDeleting ? 40 : 80;
+
+                if (!isDeleting && letterIndex === currentPhrase.length) {
+                    speed = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && letterIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    speed = 400;
+                }
+
+                setTimeout(type, speed);
+            }
+            type();
+
+            // 3. Live Berlin Time Display (UTC+1 / CET)
+            function updateBerlinClock() {
+                const clockEl = document.getElementById('local-clock');
+                if (!clockEl) return;
+                const now = new Date();
+                const options = { timeZone: 'Europe/Berlin', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+                clockEl.textContent = new Intl.DateTimeFormat('en-GB', options).format(now);
+            }
+            setInterval(updateBerlinClock, 1000);
+            updateBerlinClock();
+
+            // 4. Dark/Light Mode Switcher Logic
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+            const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+            function updateIcons() {
+                if (document.documentElement.classList.contains('dark')) {
+                    themeToggleDarkIcon.classList.add('hidden');
+                    themeToggleLightIcon.classList.remove('hidden');
+                } else {
+                    themeToggleLightIcon.classList.add('hidden');
+                    themeToggleDarkIcon.classList.remove('hidden');
+                }
+            }
+            updateIcons();
+
+            themeToggleBtn.addEventListener('click', () => {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+                updateIcons();
+            });
+
+            // 5. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 6. Copy Email to Clipboard
+            const copyBtn = document.getElementById('copy-email-btn');
+            const copyAlert = document.getElementById('copy-alert');
+            const emailText = document.getElementById('email-address').textContent;
+
+            copyBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(emailText);
+                    copyAlert.classList.remove('opacity-0');
+                    setTimeout(() => copyAlert.classList.add('opacity-0'), 2000);
+                } catch (err) {
+                    console.error('Copy failed:', err);
+                }
+            });
+
+            // 7. Interactive Form Handler (Front-end Simulation)
+            const form = document.getElementById('contact-form');
+            const feedback = document.getElementById('form-feedback');
+            const submitBtn = document.getElementById('submit-btn');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span>Sending...</span>';
+
+                // Simulating network request
+                setTimeout(() => {
+                    form.reset();
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>Send Message</span>';
+                    feedback.className = 'text-center text-sm font-medium text-emerald-500 block';
+                    feedback.textContent = 'Thank you! Your message has been sent successfully.';
+                    setTimeout(() => {
+                        feedback.classList.add('hidden');
+                    }, 5000);
+                }, 1000);
+            });
+
+            // 8. Back to top button
+            document.getElementById('back-to-top').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
         });
-
-        // Theme Toggle (Dark/Light simulation or class toggling)
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        const htmlElement = document.documentElement;
-
-        themeToggle.addEventListener('click', () => {
-            if (htmlElement.classList.contains('dark')) {
-                htmlElement.classList.remove('dark');
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
-            } else {
-                htmlElement.classList.add('dark');
-                themeIcon.classList.remove('fa-sun');
-                themeIcon.classList.add('fa-moon');
-            }
-        });
-
-        // Contact Form Mock Handler
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const form = document.getElementById('contactForm');
-            const status = document.getElementById('formStatus');
-            
-            // Simulate network request
-            setTimeout(() => {
-                form.reset();
-                status.classList.remove('hidden');
-                setTimeout(() => {
-                    status.classList.add('hidden');
-                }, 5000);
-            }, 600);
-        }
     </script>
 </body>
 </html>
