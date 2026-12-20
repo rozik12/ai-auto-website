@@ -1,1411 +1,407 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="en" class="scroll-smooth dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Александр Волков — Lead Software Architect & Full-Stack Engineer</title>
-  <meta name="description" content="Портфолио главного архитектора и ведущего веб-инженера. Разработка высоконагруженных веб-сервисов, проектирование распределенных систем и создание безупречных UI/UX решений.">
-  <meta name="keywords" content="Software Architect, Frontend, Backend, React, Node.js, TypeScript, Архитектура, Highload, UI/UX">
-  <meta name="author" content="Александр Волков">
-  <link rel="canonical" href="https://volkov.dev">
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://volkov.dev">
-  <meta property="og:title" content="Александр Волков — Lead Software Architect">
-  <meta property="og:description" content="Высокопроизводительная разработка, системный дизайн и эстетичные интерфейсы.">
-  <meta property="og:image" content="https://volkov.dev/og-image.jpg">
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://volkov.dev">
-  <meta property="twitter:title" content="Александр Волков — Lead Software Architect">
-  <meta property="twitter:description" content="Высокопроизводительная разработка, системный дизайн и эстетичные интерфейсы.">
-  <meta property="twitter:image" content="https://volkov.dev/og-image.jpg">
-
-  <!-- Favicon (Inline SVG) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text x='50%' y='68%' font-size='60' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'>V</text></svg>">
-
-  <style>
-    /* --------------------------------------------------
-       DESIGN SYSTEM & CSS VARIABLES
-    -------------------------------------------------- */
-    :root {
-      --bg: #09090b;
-      --surface: #121215;
-      --card: #18181b;
-      --border: #27272a;
-      --border-focus: #3f3f46;
-      --text: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-glow: rgba(99, 102, 241, 0.15);
-      --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.2);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --radius-full: 9999px;
-      --transition: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      --spotlight-color: rgba(255, 255, 255, 0.06);
-    }
-
-    [data-theme="light"] {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --card: #f4f4f5;
-      --border: #e4e4e7;
-      --border-focus: #d4d4d8;
-      --text: #09090b;
-      --text-muted: #71717a;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-glow: rgba(79, 70, 229, 0.12);
-      --spotlight-color: rgba(0, 0, 0, 0.04);
-    }
-
-    /* --------------------------------------------------
-       RESET & BASE STYLES
-    -------------------------------------------------- */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      color-scheme: dark light;
-      font-size: 16px;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      transition: background-color var(--transition), color var(--transition);
-      position: relative;
-    }
-
-    /* Background Subtle Grid */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: 
-        radial-gradient(var(--border) 1px, transparent 1px);
-      background-size: 32px 32px;
-      background-position: -19px -19px;
-      opacity: 0.4;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: color var(--transition);
-    }
-
-    button, input, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1160px;
-      margin-inline: auto;
-      padding-inline: clamp(1rem, 4vw, 2rem);
-      position: relative;
-      z-index: 1;
-    }
-
-    .section {
-      padding-block: clamp(4rem, 8vw, 7rem);
-    }
-
-    .section-head {
-      margin-bottom: clamp(2rem, 4vw, 3.5rem);
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-title {
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
-    /* --------------------------------------------------
-       HEADER & NAVIGATION (FLOATING PILL)
-    -------------------------------------------------- */
-    .header-wrap {
-      position: fixed;
-      top: 1.25rem;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: center;
-      padding-inline: 1rem;
-    }
-
-    .site-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      background: rgba(24, 24, 27, 0.75);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      padding: 0.6rem 1.25rem;
-      border-radius: var(--radius-full);
-      max-width: 820px;
-      width: 100%;
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
-      transition: background var(--transition), border-color var(--transition);
-    }
-
-    [data-theme="light"] .site-header {
-      background: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #a855f7);
-      display: grid;
-      place-items: center;
-      color: white;
-      font-size: 0.8rem;
-      font-family: var(--font-mono);
-      font-weight: bold;
-    }
-
-    .nav-list {
-      display: flex;
-      list-style: none;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .nav-link {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      position: relative;
-    }
-
-    .nav-link:hover,
-    .nav-link:focus-visible {
-      color: var(--text);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .theme-toggle {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      cursor: pointer;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      transition: background var(--transition), border-color var(--transition);
-    }
-
-    .theme-toggle:hover {
-      background: var(--surface);
-      border-color: var(--border-focus);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.25rem;
-      border-radius: var(--radius-full);
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition);
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 4px 14px var(--accent-glow);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background-color: var(--card);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--surface);
-      border-color: var(--border-focus);
-      transform: translateY(-1px);
-    }
-
-    .btn-sm {
-      padding: 0.4rem 0.9rem;
-      font-size: 0.8125rem;
-    }
-
-    /* --------------------------------------------------
-       HERO SECTION
-    -------------------------------------------------- */
-    .hero {
-      padding-top: clamp(8rem, 16vw, 11rem);
-      padding-bottom: clamp(4rem, 8vw, 6rem);
-      text-align: left;
-    }
-
-    .badge-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-full);
-      padding: 0.35rem 0.9rem;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--emerald);
-      position: relative;
-    }
-
-    .status-dot::after {
-      content: "";
-      position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      background-color: var(--emerald);
-      opacity: 0.4;
-      animation: pulse 2s infinite ease-out;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(1); opacity: 0.7; }
-      100% { transform: scale(2.5); opacity: 0; }
-    }
-
-    .hero-title {
-      font-size: clamp(2.4rem, 6.5vw, 4.5rem);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      margin-bottom: 1.5rem;
-      max-width: 1000px;
-    }
-
-    .hero-title .gradient-text {
-      background: linear-gradient(135deg, var(--text) 30%, var(--text-muted) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-description {
-      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
-      color: var(--text-muted);
-      max-width: 680px;
-      margin-bottom: 2.25rem;
-      line-height: 1.6;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    /* --------------------------------------------------
-       BENTO GRID CARDS (SPOTLIGHT EFFECT)
-    -------------------------------------------------- */
-    .bento-card {
-      position: relative;
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.5rem, 3vw, 2rem);
-      overflow: hidden;
-      transition: border-color var(--transition), transform var(--transition);
-      z-index: 1;
-    }
-
-    .bento-card:hover {
-      border-color: var(--border-focus);
-    }
-
-    /* Dynamic cursor radial highlight */
-    .bento-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        600px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
-        var(--spotlight-color),
-        transparent 60%
-      );
-      pointer-events: none;
-      z-index: -1;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .bento-card:hover::before {
-      opacity: 1;
-    }
-
-    /* Bento Grid: About */
-    .bento-grid-about {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1.5rem;
-    }
-
-    .col-span-8 { grid-column: span 8; }
-    .col-span-4 { grid-column: span 4; }
-    .col-span-6 { grid-column: span 6; }
-    .col-span-12 { grid-column: span 12; }
-
-    .card-icon-wrap {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-md);
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      margin-bottom: 1.25rem;
-      color: var(--accent);
-    }
-
-    .card-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
-    }
-
-    .card-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-
-    /* Metrics Grid inside Bento */
-    .metrics-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      height: 100%;
-      align-content: center;
-    }
-
-    .metric-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .metric-num {
-      font-size: clamp(2rem, 3.5vw, 2.75rem);
-      font-weight: 800;
-      font-family: var(--font-mono);
-      letter-spacing: -0.03em;
-      color: var(--text);
-      line-height: 1;
-      margin-bottom: 0.35rem;
-    }
-
-    .metric-label {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    /* Live Status Widget */
-    .status-widget {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.85rem 1.15rem;
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      margin-top: 1.25rem;
-    }
-
-    .widget-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-
-    /* --------------------------------------------------
-       TECH STACK & SKILLS
-    -------------------------------------------------- */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .skill-group-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.4rem 0.75rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 0.8125rem;
-      font-family: var(--font-mono);
-      color: var(--text);
-      transition: border-color var(--transition), transform var(--transition);
-    }
-
-    .tag:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .tag svg {
-      width: 14px;
-      height: 14px;
-      fill: currentColor;
-    }
-
-    /* --------------------------------------------------
-       SELECTED PROJECTS
-    -------------------------------------------------- */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 2rem;
-    }
-
-    .project-card {
-      grid-column: span 6;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-card.featured {
-      grid-column: span 12;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .project-preview {
-      position: relative;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-      display: grid;
-      place-items: center;
-    }
-
-    .project-preview svg {
-      width: 100%;
-      height: 100%;
-      transition: transform 0.5s ease;
-    }
-
-    .project-card:hover .project-preview svg {
-      transform: scale(1.02);
-    }
-
-    .project-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      margin-top: 1.25rem;
-    }
-
-    .project-card.featured .project-info {
-      margin-top: 0;
-    }
-
-    .project-type {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.5rem;
-    }
-
-    .project-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
-    }
-
-    .project-impact {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-      line-height: 1.6;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .project-links {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-top: auto;
-    }
-
-    .link-arrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .link-arrow:hover {
-      color: var(--accent);
-    }
-
-    /* --------------------------------------------------
-       TESTIMONIALS
-    -------------------------------------------------- */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .testimonial-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .testimonial-quote {
-      font-size: 1rem;
-      color: var(--text);
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-      font-style: italic;
-    }
-
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .author-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--accent);
-    }
-
-    .author-name {
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    .author-role {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-    }
-
-    /* --------------------------------------------------
-       CONTACT & FOOTER
-    -------------------------------------------------- */
-    .contact-card {
-      background: linear-gradient(180deg, var(--card) 0%, var(--surface) 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: clamp(2rem, 5vw, 4rem);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      margin-bottom: 5rem;
-    }
-
-    .contact-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-    }
-
-    .contact-desc {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-    }
-
-    .email-copy-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.6rem 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .email-text {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-    }
-
-    .copy-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: color var(--transition);
-      padding: 4px;
-    }
-
-    .copy-btn:hover {
-      color: var(--text);
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
-
-    .social-link {
-      color: var(--text-muted);
-      font-size: 0.875rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .social-link:hover {
-      color: var(--text);
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .form-label {
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .form-input, .form-textarea {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.75rem 1rem;
-      color: var(--text);
-      transition: border-color var(--transition);
-      width: 100%;
-    }
-
-    .form-input:focus, .form-textarea:focus {
-      border-color: var(--accent);
-      outline: none;
-    }
-
-    .form-textarea {
-      resize: vertical;
-      min-height: 110px;
-    }
-
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding-block: 2.5rem;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    /* --------------------------------------------------
-       UTILITY & RESPONSIVE BREAKPOINTS
-    -------------------------------------------------- */
-    @media (max-width: 992px) {
-      .col-span-8, .col-span-4 { grid-column: span 12; }
-      .project-card.featured { grid-template-columns: 1fr; }
-      .contact-card { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 768px) {
-      .project-card { grid-column: span 12; }
-      .nav-list { display: none; }
-      .metrics-list { grid-template-columns: 1fr; }
-    }
-
-    /* Toast Notification for Clipboard */
-    .toast {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.75rem 1.25rem;
-      border-radius: var(--radius-md);
-      font-size: 0.875rem;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Rivera — Senior Frontend Architect & UI/UX Enthusiast</title>
+    <meta name="description" content="Portfolio of Alex Rivera, a Senior Frontend Architect building scalable web applications with modern architecture and pixel-perfect design.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+        }
+    </style>
 </head>
-<body>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
-  <!-- Floating Sticky Navigation -->
-  <div class="header-wrap">
-    <header class="site-header">
-      <a href="#hero" class="brand" aria-label="На главную">
-        <span class="brand-avatar">AV</span>
-        <span>volkov.dev</span>
-      </a>
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="font-extrabold text-xl tracking-tight flex items-center gap-2 group">
+                <span class="w-10 h-10 rounded-xl bg-brand-500 text-white flex items-center justify-center font-bold text-lg shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">AR</span>
+                <span>Alex.dev</span>
+            </a>
 
-      <nav aria-label="Основная навигация">
-        <ul class="nav-list">
-          <li><a href="#about" class="nav-link">Обо мне</a></li>
-          <li><a href="#skills" class="nav-link">Стек</a></li>
-          <li><a href="#projects" class="nav-link">Проекты</a></li>
-          <li><a href="#testimonials" class="nav-link">Отзывы</a></li>
-        </ul>
-      </nav>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">About</a>
+                <a href="#projects" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Projects</a>
+                <a href="#skills" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Skills</a>
+                <a href="#contact" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Contact</a>
+            </nav>
 
-      <div class="nav-actions">
-        <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему оформления">
-          <!-- Sun Icon (shown in dark) -->
-          <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <!-- Moon Icon (shown in light) -->
-          <svg id="moonIcon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" aria-label="Toggle theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+                
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm shadow-lg shadow-brand-500/20 transition-all hover:shadow-brand-500/40">
+                    Let's Talk
+                </a>
 
-        <a href="#contact" class="btn btn-primary btn-sm">Связаться</a>
-      </div>
+                <button id="mobile-menu-button" aria-label="Open menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-6 space-y-4 shadow-xl">
+            <a href="#about" class="block font-medium text-slate-600 dark:text-slate-300">About</a>
+            <a href="#projects" class="block font-medium text-slate-600 dark:text-slate-300">Projects</a>
+            <a href="#skills" class="block font-medium text-slate-600 dark:text-slate-300">Skills</a>
+            <a href="#contact" class="block font-medium text-slate-600 dark:text-slate-300">Contact</a>
+            <a href="#contact" class="w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brand-500 text-white font-semibold text-sm">
+                Let's Talk
+            </a>
+        </div>
     </header>
-  </div>
 
-  <main>
-    <!-- HERO SECTION -->
-    <section id="hero" class="hero section">
-      <div class="container">
-        <div class="badge-status">
-          <span class="status-dot"></span>
-          <span>Available for new projects &amp; consulting</span>
-        </div>
+    <main class="overflow-hidden">
+        <!-- Hero Section -->
+        <section class="min-h-screen pt-32 pb-16 flex items-center justify-center relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Available for hire / Open to new projects
+                    </div>
 
-        <h1 class="hero-title">
-          Архитектура и разработка <br>
-          <span class="gradient-text">быстрых веб-систем с упором на UX.</span>
-        </h1>
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight">
+                        Hi, I'm Alex — <span class="bg-gradient-to-r from-brand-500 to-emerald-400 bg-clip-text text-transparent">Senior Frontend Architect</span> & UI/UX Enthusiast
+                    </h1>
 
-        <p class="hero-description">
-          Lead Software Architect с 10-летним стажем. Специализируюсь на распределенных масштабируемых веб-приложениях, микрофронтендах и проектировании отказоустойчивых цифровых сервисов.
-        </p>
+                    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0">
+                        Building scalable web applications with modern architecture and pixel-perfect design. Passionate about exceptional performance and clean code.
+                    </p>
 
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">
-            <span>Смотреть проекты</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            <span>Скачать CV (PDF)</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-xl shadow-brand-500/30 transition-all hover:scale-105">
+                            <span>View Works</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold transition-all">
+                            <span>Download CV</span>
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
 
-    <!-- BENTO GRID: ABOUT & METRICS -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">// Архитектурный подход</span>
-          <h2 class="section-title">Инженерия, ориентированная на бизнес-результат</h2>
-        </div>
-
-        <div class="bento-grid-about">
-          <!-- Card 1: Core Philosophy -->
-          <div class="bento-card col-span-8">
-            <div class="card-icon-wrap">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-500 to-emerald-300 rounded-3xl rotate-6 opacity-30 blur-2xl"></div>
+                        <div class="relative w-full h-full rounded-3xl bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 flex items-center justify-center overflow-hidden shadow-2xl">
+                            <i data-lucide="code" class="w-32 h-32 text-brand-500/50"></i>
+                            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                                <div class="w-3 h-3 rounded-full bg-brand-500 animate-ping"></div>
+                                <span class="text-xs font-bold tracking-wide uppercase">Clean Architecture Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <h3 class="card-title">Чистота кода, масштабируемость и нулевой оверхед</h3>
-            <p class="card-desc">
-              Мой принцип — минимизация энтропии программных систем. Я проектирую решения, которые не просто решают сиюминутную задачу, но остаются сопровождаемыми, легко расширяемыми и надежными под пиковыми нагрузками. Никаких избыточных абстракций ради абстракций: только прагматичный системный дизайн и предсказуемая масштабируемость.
-            </p>
-            <div class="status-widget">
-              <span class="widget-dot"></span>
-              <span style="font-size: 0.875rem; color: var(--text-muted);">
-                Локация: <strong style="color: var(--text);">Europe / UTC+3</strong> (Гибкий график, асинхронная коммуникация)
-              </span>
+        </section>
+
+        <!-- Social Proof / Metrics -->
+        <section class="py-12 border-y border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-1">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-brand-500">5+</h3>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Years Experience</p>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-brand-500">40+</h3>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Completed Projects</p>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-brand-500">100%</h3>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Client Satisfaction</p>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-brand-500">15+</h3>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Open Source Contribs</p>
+                </div>
             </div>
-          </div>
+        </section>
 
-          <!-- Card 2: Numbers & Metrics -->
-          <div class="bento-card col-span-4">
-            <div class="metrics-list">
-              <div class="metric-item">
-                <span class="metric-num">10+</span>
-                <span class="metric-label">Лет коммерческого опыта</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-num">35+</span>
-                <span class="metric-label">Завершенных систем</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-num">99.9%</span>
-                <span class="metric-label">SLA в проде</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-num">100</span>
-                <span class="metric-label">Lighthouse Score</span>
-              </div>
+        <!-- Bento Grid Portfolio -->
+        <section id="projects" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Featured Projects</h2>
+                <p class="text-slate-600 dark:text-slate-400">Explore some of my recent works focusing on scalability, performance, and user experience.</p>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- TECH STACK & SKILLS -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">// Компетенции &amp; Технологии</span>
-          <h2 class="section-title">Современный технологический арсенал</h2>
-        </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Bento Card 1 (Large) -->
+                <div class="md:col-span-2 bento-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 flex flex-col justify-between overflow-hidden shadow-sm">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">React</span>
+                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Next.js</span>
+                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Tailwind CSS</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">E-Commerce Analytics Platform</h3>
+                        <p class="text-slate-600 dark:text-slate-400">A high-performance dashboard delivering real-time metrics, predictive sales analysis, and lightning-fast data visualization.</p>
+                    </div>
+                    <div class="pt-8 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition-colors" aria-label="Live Demo"><i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition-colors" aria-label="GitHub Repository"><i data-lucide="github" class="w-5 h-5"></i></a>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">Featured Case</span>
+                    </div>
+                </div>
 
-        <div class="skills-grid">
-          <!-- Frontend -->
-          <div class="bento-card">
-            <h3 class="skill-group-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              Frontend
-            </h3>
-            <div class="tag-cloud">
-              <span class="tag">TypeScript</span>
-              <span class="tag">React / Next.js</span>
-              <span class="tag">Vue 3 / Nuxt</span>
-              <span class="tag">Tailwind CSS</span>
-              <span class="tag">WebSockets</span>
-              <span class="tag">Web Workers</span>
-              <span class="tag">State Machines</span>
+                <!-- Bento Card 2 -->
+                <div class="bento-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">TypeScript</span>
+                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Node.js</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">AI Copywriting Tool</h3>
+                        <p class="text-slate-600 dark:text-slate-400">SaaS platform providing AI-generated content solutions with custom template pipelines.</p>
+                    </div>
+                    <div class="pt-8 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition-colors" aria-label="Live Demo"><i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition-colors" aria-label="GitHub Repository"><i data-lucide="github" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Card 3 -->
+                <div class="bento-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Vue.js</span>
+                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">GraphQL</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Crypto Tracker Pro</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Real-time cryptocurrency portfolio tracker with advanced charting tools.</p>
+                    </div>
+                    <div class="pt-8 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition-colors" aria-label="Live Demo"><i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition-colors" aria-label="GitHub Repository"><i data-lucide="github" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Card 4 (Large) -->
+                <div class="md:col-span-2 bento-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 flex flex-col justify-between overflow-hidden shadow-sm">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Architecture</span>
+                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Design System</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Enterprise UI Design System</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Comprehensive component library built with accessibility, tokenization, and strict WCAG compliance at its core.</p>
+                    </div>
+                    <div class="pt-8 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition-colors" aria-label="Live Demo"><i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition-colors" aria-label="GitHub Repository"><i data-lucide="github" class="w-5 h-5"></i></a>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">Featured System</span>
+                    </div>
+                </div>
             </div>
-          </div>
 
-          <!-- Backend -->
-          <div class="bento-card">
-            <h3 class="skill-group-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-              Backend &amp; Data
-            </h3>
-            <div class="tag-cloud">
-              <span class="tag">Node.js / Bun</span>
-              <span class="tag">Go (Golang)</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Redis Cluster</span>
-              <span class="tag">Kafka / RabbitMQ</span>
-              <span class="tag">GraphQL / gRPC</span>
-            </div>
-          </div>
-
-          <!-- Architecture & Cloud -->
-          <div class="bento-card">
-            <h3 class="skill-group-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-              DevOps &amp; Архитектура
-            </h3>
-            <div class="tag-cloud">
-              <span class="tag">System Design</span>
-              <span class="tag">Docker &amp; K8s</span>
-              <span class="tag">CI/CD Pipelines</span>
-              <span class="tag">AWS / Cloudflare</span>
-              <span class="tag">Zero Trust Security</span>
-              <span class="tag">Event-Driven Arch</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SELECTED PROJECTS -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">// Кейсы &amp; Реализации</span>
-          <h2 class="section-title">Проекты с доказанным бизнес-импактом</h2>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Featured Case 1 -->
-          <article class="bento-card project-card featured">
-            <div class="project-preview">
-              <!-- High-performance SVG Mockup -->
-              <svg viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Интерфейс платформы ApexCore FinTech">
-                <rect width="600" height="375" fill="#121215"/>
-                <!-- Browser Header -->
-                <rect width="600" height="32" fill="#18181b"/>
-                <circle cx="20" cy="16" r="5" fill="#ef4444"/>
-                <circle cx="36" cy="16" r="5" fill="#eab308"/>
-                <circle cx="52" cy="16" r="5" fill="#22c55e"/>
-                <!-- Mockup Content -->
-                <rect x="25" y="55" width="160" height="295" rx="8" fill="#1f1f23"/>
-                <rect x="200" y="55" width="375" height="140" rx="8" fill="#1f1f23"/>
-                <path d="M220 160 Q 280 90, 340 130 T 460 80 T 550 110" fill="none" stroke="#6366f1" stroke-width="3"/>
-                <rect x="200" y="210" width="180" height="140" rx="8" fill="#1f1f23"/>
-                <rect x="395" y="210" width="180" height="140" rx="8" fill="#1f1f23"/>
-              </svg>
-            </div>
-            <div class="project-info">
-              <span class="project-type">FinTech &amp; High-Frequency Analytics</span>
-              <h3 class="project-title">ApexCore — Платформа мониторинга ликвидности</h3>
-              <p class="project-impact">
-                Спроектировал распределенную платформу с нулевой задержкой. Оптимизация сетевого стека и переход на WebSockets сократили latency на 40%, повысив пропускную способность до 150k транзакций/сек.
-              </p>
-              <div class="project-tags">
-                <span class="tag">TypeScript</span>
-                <span class="tag">Go</span>
-                <span class="tag">ClickHouse</span>
-                <span class="tag">WebSockets</span>
-              </div>
-              <div class="project-links">
-                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                  <span>Демо системы</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+            <div class="text-center mt-12">
+                <a href="projects.html" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <span>View All Projects</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
                 </a>
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                  <span>Case Study</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                </a>
-              </div>
             </div>
-          </article>
+        </section>
 
-          <!-- Case 2 -->
-          <article class="bento-card project-card">
-            <div class="project-preview">
-              <svg viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Интерфейс CloudScale Engine">
-                <rect width="600" height="375" fill="#121215"/>
-                <rect width="600" height="32" fill="#18181b"/>
-                <circle cx="20" cy="16" r="5" fill="#ef4444"/>
-                <circle cx="36" cy="16" r="5" fill="#eab308"/>
-                <circle cx="52" cy="16" r="5" fill="#22c55e"/>
-                <!-- Nodes -->
-                <circle cx="300" cy="190" r="40" fill="#6366f1" opacity="0.3"/>
-                <circle cx="300" cy="190" r="20" fill="#6366f1"/>
-                <circle cx="160" cy="130" r="15" fill="#10b981"/>
-                <circle cx="440" cy="130" r="15" fill="#10b981"/>
-                <circle cx="200" cy="270" r="15" fill="#10b981"/>
-                <circle cx="400" cy="270" r="15" fill="#10b981"/>
-                <line x1="300" y1="190" x2="160" y2="130" stroke="#3f3f46" stroke-width="2"/>
-                <line x1="300" y1="190" x2="440" y2="130" stroke="#3f3f46" stroke-width="2"/>
-                <line x1="300" y1="190" x2="200" y2="270" stroke="#3f3f46" stroke-width="2"/>
-                <line x1="300" y1="190" x2="400" y2="270" stroke="#3f3f46" stroke-width="2"/>
-              </svg>
+        <!-- Tech Stack / Skills -->
+        <section id="skills" class="py-24 bg-white/50 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Tech Stack & Skills</h2>
+                    <p class="text-slate-600 dark:text-slate-400">The tools, frameworks, and technologies I utilize to bring digital products to life.</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+                    <!-- Skill Item -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center gap-3 hover:border-brand-500 transition-colors group">
+                        <i data-lucide="code-2" class="w-10 h-10 text-brand-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-bold text-sm">React / Next.js</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center gap-3 hover:border-brand-500 transition-colors group">
+                        <i data-lucide="file-code" class="w-10 h-10 text-brand-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-bold text-sm">TypeScript</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center gap-3 hover:border-brand-500 transition-colors group">
+                        <i data-lucide="wind" class="w-10 h-10 text-brand-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-bold text-sm">Tailwind CSS</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center gap-3 hover:border-brand-500 transition-colors group">
+                        <i data-lucide="server" class="w-10 h-10 text-brand-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-bold text-sm">Node.js</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center gap-3 hover:border-brand-500 transition-colors group">
+                        <i data-lucide="git-branch" class="w-10 h-10 text-brand-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-bold text-sm">Git & CI/CD</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center gap-3 hover:border-brand-500 transition-colors group">
+                        <i data-lucide="cpu" class="w-10 h-10 text-brand-500 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-bold text-sm">Architecture</span>
+                    </div>
+                </div>
             </div>
-            <div class="project-info">
-              <span class="project-type">Cloud Native / AI Infrastructure</span>
-              <h3 class="project-title">CloudScale — Оркестратор LLM агентов</h3>
-              <p class="project-impact">
-                Панель управления и шлюз для автоматического балансирования нагрузки между открытыми моделями. Внедрен потоковый рендеринг ответов и кэширование на базе Redis.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Next.js 14</span>
-                <span class="tag">FastAPI</span>
-                <span class="tag">Redis</span>
-              </div>
-              <div class="project-links">
-                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                  <span>Live Preview</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                </a>
-              </div>
+        </section>
+
+        <!-- About Preview -->
+        <section id="about" class="py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="w-full h-80 rounded-3xl bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 flex items-center justify-center shadow-xl">
+                        <i data-lucide="user" class="w-24 h-24 text-brand-500"></i>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Driving impact through code & architecture</h2>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        I believe that great software is built at the intersection of robust engineering and thoughtful design. My philosophy focuses on creating maintainable codebases, high performance, and intuitive user interfaces that scale seamlessly.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Over the past 5+ years, I’ve worked with startups and large enterprises to deliver mission-critical applications, modernizing front-end architectures and mentoring engineering teams.
+                    </p>
+                    <div>
+                        <a href="#" class="inline-flex items-center gap-2 text-brand-500 font-bold hover:gap-3 transition-all">
+                            <span>Read more about my background</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
-          </article>
+        </section>
 
-          <!-- Case 3 -->
-          <article class="bento-card project-card">
-            <div class="project-preview">
-              <svg viewBox="0 0 600 375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Интерфейс Veloce Headless Commerce">
-                <rect width="600" height="375" fill="#121215"/>
-                <rect width="600" height="32" fill="#18181b"/>
-                <circle cx="20" cy="16" r="5" fill="#ef4444"/>
-                <circle cx="36" cy="16" r="5" fill="#eab308"/>
-                <circle cx="52" cy="16" r="5" fill="#22c55e"/>
-                <!-- Product grid mockup -->
-                <rect x="40" y="65" width="240" height="130" rx="6" fill="#27272a"/>
-                <rect x="320" y="65" width="240" height="130" rx="6" fill="#27272a"/>
-                <rect x="40" y="215" width="240" height="130" rx="6" fill="#27272a"/>
-                <rect x="320" y="215" width="240" height="130" rx="6" fill="#27272a"/>
-              </svg>
+        <!-- Call to Action / Contact -->
+        <section id="contact" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-brand-500 text-white p-8 sm:p-16 relative overflow-hidden shadow-2xl">
+                <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10 items-center">
+                    <div class="lg:col-span-6 space-y-6">
+                        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Have a project in mind? Let's build something awesome together.</h2>
+                        <p class="text-white/90 text-lg">Reach out via the form or copy my email directly to start a conversation.</p>
+                        
+                        <div class="flex flex-col gap-4 pt-4">
+                            <button onclick="navigator.clipboard.writeText('alex.rivera@example.com'); alert('Email copied to clipboard!');" class="inline-flex items-center gap-3 bg-white/10 hover:bg-white/20 border border-white/20 px-6 py-4 rounded-xl font-semibold transition-colors w-fit">
+                                <i data-lucide="copy" class="w-5 h-5"></i>
+                                <span>alex.rivera@example.com</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-white dark:bg-slate-900 p-8 rounded-2xl text-slate-800 dark:text-slate-100 shadow-2xl">
+                        <form onsubmit="event.preventDefault(); alert('Message sent successfully!');" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2" for="name">Your Name</label>
+                                <input class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500" type="text" id="name" required placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2" for="email">Your Email</label>
+                                <input class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500" type="email" id="email" required placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2" for="message">Your Message</label>
+                                <textarea class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 h-32 resize-none" id="message" required placeholder="Tell me about your project..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-lg shadow-brand-500/30 transition-all">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
-            <div class="project-info">
-              <span class="project-type">E-Commerce &amp; Core Web Vitals</span>
-              <h3 class="project-title">Veloce — Headless E-Commerce витрина</h3>
-              <p class="project-impact">
-                Достигнуты идеальные показатели Google Lighthouse (100/100/100/100). Скорость LCP снизилась до 0.6s, что увеличило мобильную конверсию магазина на 28%.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Edge Runtime</span>
-                <span class="tag">Tailwind</span>
-                <span class="tag">GraphQL</span>
-              </div>
-              <div class="project-links">
-                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                  <span>Репозиторий проекта</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- TESTIMONIALS -->
-    <section id="testimonials" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">// Социальное доказательство</span>
-          <h2 class="section-title">Оценка лидеров индустрии</h2>
-        </div>
-
-        <div class="testimonials-grid">
-          <div class="bento-card testimonial-card">
-            <p class="testimonial-quote">
-              «Александр перестроил всю нашу веб-платформу в сжатые сроки. Его понимание производительности браузера и микросервисной архитектуры спасло нас от падений в Черную Пятницу.»
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar">ДМ</div>
-              <div>
-                <div class="author-name">Дмитрий Миронов</div>
-                <div class="author-role">CTO в FinScale Tech</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bento-card testimonial-card">
-            <p class="testimonial-quote">
-              «Редкое сочетание глубокой технической экспертизы и исключительного вкуса к дизайну. Код чистый, документация эталонная, коммуникация прозрачная.»
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar">ЕМ</div>
-              <div>
-                <div class="author-name">Елена Морозова</div>
-                <div class="author-role">Product Lead в RetailNext</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bento-card testimonial-card">
-            <p class="testimonial-quote">
-              «Архитектурные решения Александра позволили сократить затраты на облачную инфраструктуру AWS на 35%, одновременно повысив скорость работы сервиса.»
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar">АС</div>
-              <div>
-                <div class="author-name">Артем Соколов</div>
-                <div class="author-role">VP of Engineering в SaaSify</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION & FOOTER -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="contact-card">
-          <div>
-            <span class="section-eyebrow">// Давайте работать вместе</span>
-            <h2 class="contact-title">Готовы создать нечто выдающееся?</h2>
-            <p class="contact-desc">
-              Открыт для интересных вызовов: руководство разработкой, аудит архитектуры, проектирование критически важных сервисов с нуля.
-            </p>
-
-            <div class="email-copy-box">
-              <span class="email-text" id="targetEmail">alexander@volkov.dev</span>
-              <button class="copy-btn" id="copyBtn" aria-label="Скопировать email адрес" title="Скопировать">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-12 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <p class="text-sm text-slate-500 dark:text-slate-400">&copy; <span id="current-year"></span> Alex Rivera. All rights reserved.</p>
+            
+            <div class="flex items-center gap-4">
+                <a href="https://github.com" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-brand-500 transition-colors" aria-label="GitHub"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-brand-500 transition-colors" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="https://twitter.com" target="_blank" rel="noopener" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-brand-500 transition-colors" aria-label="Twitter"><i data-lucide="twitter" class="w-5 h-5"></i></a>
             </div>
 
-            <div class="social-links">
-              <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-link">
-                <span>Telegram</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link">
-                <span>LinkedIn</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link">
-                <span>GitHub</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Minimalist Contact Form -->
-          <form class="contact-form" action="#" method="POST" onsubmit="event.preventDefault(); showToast('Сообщение отправлено!'); this.reset();">
-            <div class="form-group">
-              <label for="name" class="form-label">Ваше имя</label>
-              <input type="text" id="name" name="name" required class="form-input" placeholder="Константин">
-            </div>
-
-            <div class="form-group">
-              <label for="email" class="form-label">Email или контакт</label>
-              <input type="email" id="email" name="email" required class="form-input" placeholder="konstantin@company.com">
-            </div>
-
-            <div class="form-group">
-              <label for="message" class="form-label">Кратко о задаче</label>
-              <textarea id="message" name="message" required class="form-textarea" placeholder="Требуется аудит архитектуры и масштабирование веб-приложения..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="align-self: flex-start; width: 100%;">
-              Отправить запрос
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition-colors" aria-label="Back to top">
+                <i data-lucide="arrow-up" class="w-5 h-5"></i>
             </button>
-          </form>
         </div>
+    </footer>
 
-        <footer class="site-footer">
-          <div>
-            &copy; <span id="currentYear"></span> Александр Волков. Спроектировано со вкусом и нулевым техдолгом.
-          </div>
-          <div>
-            Built with Pure HTML5, CSS Grid &amp; Modern Vanilla JS.
-          </div>
-        </footer>
-      </div>
-    </section>
-  </main>
+    <!-- Interactive Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
 
-  <!-- Interactive Feedback Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-    <span id="toastMsg">Email скопирован в буфер!</span>
-  </div>
+        // Theme Toggle Functionality
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
 
-  <script>
-    // --------------------------------------------------
-    // SPOTLIGHT EFFECT (Pointer radial tracking)
-    // --------------------------------------------------
-    const cards = document.querySelectorAll('.bento-card');
-    cards.forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-      });
-    });
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
 
-    // --------------------------------------------------
-    // THEME SWITCHER
-    // --------------------------------------------------
-    const themeToggle = document.getElementById('themeToggle');
-    const html = document.documentElement;
-    const sunIcon = document.getElementById('sunIcon');
-    const moonIcon = document.getElementById('moonIcon');
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
 
-    function applyTheme(theme) {
-      html.setAttribute('data-theme', theme);
-      if (theme === 'dark') {
-        sunIcon.style.display = 'block';
-        moonIcon.style.display = 'none';
-      } else {
-        sunIcon.style.display = 'none';
-        moonIcon.style.display = 'block';
-      }
-    }
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
 
-    const savedTheme = localStorage.getItem('theme') || 
-      (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    applyTheme(savedTheme);
-
-    themeToggle.addEventListener('click', () => {
-      const current = html.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', next);
-      applyTheme(next);
-    });
-
-    // --------------------------------------------------
-    // TOAST NOTIFICATION & EMAIL COPY
-    // --------------------------------------------------
-    const toast = document.getElementById('toast');
-    const toastMsg = document.getElementById('toastMsg');
-    let toastTimeout;
-
-    function showToast(text) {
-      toastMsg.textContent = text;
-      toast.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
-    }
-
-    const copyBtn = document.getElementById('copyBtn');
-    const targetEmail = document.getElementById('targetEmail');
-
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(targetEmail.textContent.trim());
-        showToast('Email успешно скопирован!');
-      } catch (err) {
-        showToast('Не удалось скопировать email');
-      }
-    });
-
-    // --------------------------------------------------
-    // DYNAMIC YEAR
-    // --------------------------------------------------
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
-  </script>
+        // Current Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>
