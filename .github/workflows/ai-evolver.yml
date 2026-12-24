@@ -8,6 +8,7 @@ on:
 jobs:
   evolve:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
       pull-requests: write
@@ -40,7 +41,8 @@ jobs:
               sys.exit('Нет секрета DEEPSEEK_API_KEY в настройках репозитория.')
 
           print('Шаг 1: Gemini пишет ТЗ...')
-          client = genai.Client(api_key=gemini_key)
+          # Ограничиваем каждый запрос двумя минутами, чтобы сборка не зависала.
+          client = genai.Client(api_key=gemini_key, http_options={'timeout': 120000})
           prompt = 'Ты главный архитектор веб-приложений. Напиши четкое ТЗ на создание красивой главной страницы (index.html) для современного портфолио.'
 
           # gemini-2.5-flash больше не доступна новым ключам (ошибка 404),
