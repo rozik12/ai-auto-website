@@ -1,594 +1,1485 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Алексей Смирнов — Full-Stack Developer & UI/UX Enthusiast</title>
-    <meta name="description" content="Портфолио профессионального Full-Stack разработчика. Создаем современные, высокопроизводительные веб-приложения.">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="Алексей Смирнов — Full-Stack Developer">
-    <meta property="og:description" content="Современные веб-приложения и интерфейсы с вау-эффектом.">
-    <meta property="og:type" content="website">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алексей Смирнов | Senior Frontend Engineer & System Architect</title>
+  <meta name="description" content="Архитектура и разработка высоконагруженных веб-интерфейсов с фокусом на Core Web Vitals, a11y и отказоустойчивость.">
+  <meta name="keywords" content="Frontend Architect, React, Next.js, TypeScript, Web Vitals, Performance, JavaScript">
+  <meta name="author" content="Алексей Смирнов">
+  <link rel="canonical" href="https://example.com/">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Inter"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:title" content="Алексей Смирнов | Senior Frontend Engineer & System Architect">
+  <meta property="og:description" content="Архитектура и разработка высоконагруженных веб-интерфейсов с фокусом на UX, a11y и максимальную производительность.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Google Fonts & FontAwesome -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 
-    <!-- Dark Mode Initializer -->
-    <script>
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    </script>
+  <!-- Preload Critical System Fonts Alternative -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <script>
+    /* Instant Theme Initialization to eliminate FOUC */
+    (function () {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEMES
+       ========================================================================== */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --transition: 0.25s var(--ease-out);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --container-max: 1200px;
+      --header-height: 72px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #09090b;
+      --bg-surface: #121215;
+      --bg-surface-elevated: #18181b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-tertiary: #71717a;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-glow: rgba(59, 130, 246, 0.15);
+      --glass-bg: rgba(9, 9, 11, 0.75);
+      --card-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-surface: #f4f4f5;
+      --bg-surface-elevated: #ffffff;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-hover: rgba(0, 0, 0, 0.16);
+      --text-primary: #09090b;
+      --text-secondary: #52525b;
+      --text-tertiary: #a1a1aa;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-glow: rgba(37, 99, 235, 0.1);
+      --glass-bg: rgba(255, 255, 255, 0.8);
+      --card-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.scroll-lock {
+      overflow: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    section {
+      scroll-margin-top: calc(var(--header-height) + 2rem);
+      padding: clamp(4rem, 8vw, 7rem) 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    /* ==========================================================================
+       TYPOGRAPHY & ACCENTS
+       ========================================================================== */
+    .section-header {
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      margin-top: 0.75rem;
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 1.2vw, 1.125rem);
+      max-width: 600px;
+    }
+
+    /* ==========================================================================
+       BUTTONS & UI ELEMENTS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      padding: 0.875rem 1.625rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn--primary {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .btn--primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .btn--secondary {
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn--secondary:hover {
+      background: var(--bg-surface);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn--icon {
+      padding: 0.625rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn--icon:hover {
+      background: var(--bg-surface-elevated);
+      border-color: var(--border-hover);
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      z-index: 1000;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header__logo {
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header__logo-tag {
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .header__nav {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .header__nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      position: relative;
+      padding-block: 0.5rem;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    .status-badge__dot {
+      width: 7px;
+      height: 7px;
+      background-color: #10b981;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .status-badge__dot::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      bottom: -1px;
+      border-radius: 50%;
+      border: 1px solid #10b981;
+      animation: pulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+
+    .burger-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    .burger-btn span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    @media (min-width: 768px) {
+      .burger-btn {
+        display: none;
+      }
+    }
+
+    /* Mobile Menu Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: var(--header-height);
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: var(--bg-primary);
+      z-index: 999;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transform: translateX(100%);
+      transition: transform 0.3s var(--ease-out);
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer .nav-link {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      min-height: calc(100vh - var(--header-height));
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--header-height) + 1.5rem);
+      padding-bottom: 3rem;
+      position: relative;
+    }
+
+    .hero__content {
+      max-width: 900px;
+    }
+
+    .hero__role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 0.875rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero__title {
+      font-size: clamp(2.35rem, 5.5vw, 4.35rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__title-gradient {
+      background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero__lead {
+      font-size: clamp(1.125rem, 1.8vw, 1.35rem);
+      color: var(--text-secondary);
+      max-width: 720px;
+      line-height: 1.6;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero__social-proof {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+
+    .hero__proof-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      margin-bottom: 1.25rem;
+      font-family: var(--font-mono);
+    }
+
+    .hero__proof-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem clamp(1.5rem, 4vw, 3rem);
+      color: var(--text-tertiary);
+    }
+
+    .hero__proof-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color var(--transition);
+    }
+
+    .hero__proof-item:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       BENTO GRID: STACK & CAPABILITIES
+       ========================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .bento-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3vw, 2rem);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--card-shadow);
+      transform: translateY(-2px);
+    }
+
+    .bento-card--large {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 992px) {
+      .bento-card--large {
+        grid-column: span 2;
+      }
+    }
+
+    .bento-card__icon {
+      width: 44px;
+      height: 44px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--accent);
+    }
+
+    .bento-card__title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .bento-card__desc {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .stack-skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .skill-bar__header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      font-family: var(--font-mono);
+    }
+
+    .skill-bar__track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-surface-elevated);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .skill-bar__fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: var(--radius-full);
+    }
+
+    .bento-card__big-stat {
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-top: 1rem;
+    }
+
+    .tags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag-item {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       PROJECTS SECTION
+       ========================================================================== */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3.5vw, 2.25rem);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      transition: var(--transition);
+    }
+
+    @media (min-width: 992px) {
+      .project-card {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+      }
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--card-shadow);
+    }
+
+    .project-card__mockup {
+      width: 100%;
+      height: 280px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .project-card__mockup {
+        height: 340px;
+      }
+    }
+
+    .project-card__mockup img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .project-card:hover .project-card__mockup img {
+      transform: scale(1.03);
+    }
+
+    .project-card__content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .project-card__title {
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .project-card__desc {
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .project-card__metrics {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--accent-glow);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 0.625rem 1rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .project-card__metrics svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .project-card__links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .project-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .project-card__link:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       EXPERIENCE / ABOUT SECTION
+       ========================================================================== */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @media (min-width: 992px) {
+      .experience-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--bg-primary);
+    }
+
+    .timeline-item__period {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-item__role {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .timeline-item__company {
+      font-size: 0.875rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item__desc {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .about-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .about-card__profile {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-card__avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-full);
+      object-fit: cover;
+      filter: grayscale(100%);
+      border: 2px solid var(--border);
+    }
+
+    .about-card__name {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .about-card__title {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .about-card__bio {
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-card__quote {
+      border-left: 3px solid var(--accent);
+      padding-left: 1rem;
+      font-style: italic;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+    }
+
+    /* ==========================================================================
+       FOOTER & CONTACT
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: clamp(3.5rem, 6vw, 5rem) 0 2rem;
+    }
+
+    .footer__cta-wrapper {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .footer__title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .footer__subtitle {
+      color: var(--text-secondary);
+      font-size: 1.0625rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer__bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .footer__bottom {
+        flex-direction: row;
+      }
+    }
+
+    .footer__copy {
+      font-size: 0.8125rem;
+      color: var(--text-tertiary);
+    }
+
+    .footer__socials {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer__social-link {
+      color: var(--text-secondary);
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .footer__social-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       ANIMATIONS (FADE-IN-UP)
+       ========================================================================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+      will-change: opacity, transform;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
-<body class="bg-[#f8fafc] text-[#0f172a] dark:bg-[#030712] dark:text-[#f1f5f9] font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body>
 
-    <!-- ==================== HEADER / NAVBAR ==================== -->
-    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/70 dark:bg-[#030712]/70 border-b border-slate-200/50 dark:border-slate-800/50 transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Logo -->
-            <a href="#" class="text-xl font-extrabold tracking-tight group flex items-center gap-2">
-                <span class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">AS</span>
-                <span class="bg-gradient-to-r from-brand-600 to-violet-500 bg-clip-text text-transparent">Alex.Dev</span>
-            </a>
+  <!-- ==========================================================================
+     HEADER
+     ========================================================================== -->
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="#hero" class="header__logo" aria-label="Главная страница">
+        <span>AS.DEV</span>
+        <span class="header__logo-tag">ARCH</span>
+      </a>
 
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
-                <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
-                <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills</a>
-                <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
-                <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Experience</a>
-                <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
-            </nav>
+      <nav class="header__nav" role="navigation" aria-label="Основное меню">
+        <a href="#projects" class="nav-link">Проекты</a>
+        <a href="#stack" class="nav-link">Стек & Компетенции</a>
+        <a href="#experience" class="nav-link">Опыт</a>
+        <a href="#contact" class="nav-link">Контакты</a>
+      </nav>
 
-            <!-- Actions -->
-            <div class="flex items-center gap-4">
-                <!-- Theme Toggle -->
-                <button id="theme-toggle" aria-label="Toggle Theme" class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                    <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
-                    <i class="fa-solid fa-moon block dark:hidden text-slate-700"></i>
-                </button>
+      <div class="header__actions">
+        <div class="status-badge" title="Открыт к предложениям">
+          <span class="status-badge__dot" aria-hidden="true"></span>
+          <span>Available</span>
+        </div>
 
-                <!-- CTA Button -->
-                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 rounded-xl shadow-lg shadow-brand-500/20 hover:bg-brand-700 transition-all hover:scale-105 active:scale-95">
-                    Hire Me
+        <button class="btn--icon" id="theme-toggle" aria-label="Переключить тему оформления" type="button">
+          <!-- Sun Icon (shown in dark theme) -->
+          <svg class="sun-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon (shown in light theme) -->
+          <svg class="moon-icon" style="display:none;" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="burger-btn" id="burger-menu" aria-label="Открыть мобильное меню" aria-expanded="false" type="button">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Мобильное меню">
+    <a href="#projects" class="nav-link mobile-link">Проекты</a>
+    <a href="#stack" class="nav-link mobile-link">Стек & Компетенции</a>
+    <a href="#experience" class="nav-link mobile-link">Опыт</a>
+    <a href="#contact" class="nav-link mobile-link">Контакты</a>
+  </div>
+
+  <main>
+    <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+    <section class="hero" id="hero">
+      <div class="container hero__content fade-up">
+        <div class="hero__role-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+          <span>Staff / Senior Frontend Engineer</span>
+        </div>
+
+        <h1 class="hero__title">
+          Архитектура и разработка высоконагруженных интерфейсов с упором на <span class="hero__title-gradient">производительность</span>
+        </h1>
+
+        <p class="hero__lead">
+          Проектирую отказоустойчивые веб-системы, ликвидирую технический долг, гарантирую 99+ Core Web Vitals и эталонную цифровую доступность (WCAG AAA).
+        </p>
+
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--primary">
+            <span>Обсудить проект</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#" class="btn btn--secondary" download="CV_Aleksey_Smirnov.pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Скачать CV</span>
+          </a>
+        </div>
+
+        <div class="hero__social-proof">
+          <div class="hero__proof-label">Ключевой стек экосистемы</div>
+          <div class="hero__proof-logos">
+            <div class="hero__proof-item">TypeScript</div>
+            <div class="hero__proof-item">React / Next.js</div>
+            <div class="hero__proof-item">Node.js</div>
+            <div class="hero__proof-item">WebAssembly</div>
+            <div class="hero__proof-item">GraphQL</div>
+            <div class="hero__proof-item">Docker</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       BENTO GRID: СТЕК И КОМПЕТЕНЦИИ
+       ========================================================================== -->
+    <section id="stack">
+      <div class="container">
+        <div class="section-header fade-up">
+          <div class="section-badge">Engineering Capabilities</div>
+          <h2 class="section-title">Стек технологий & Архитектура</h2>
+          <p class="section-subtitle">Системный инженерный стек для построения масштабируемых, тестируемых и быстрых веб-приложений.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Tile 1: Core Stack (Large) -->
+          <div class="bento-card bento-card--large fade-up">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              </div>
+              <h3 class="bento-card__title">Ядро разработки (Core Stack)</h3>
+              <p class="bento-card__desc">Промышленная разработка на TypeScript в связке с микрофронтендами, SSR и модульной изоляцией.</p>
+            </div>
+
+            <div class="stack-skills">
+              <div class="skill-bar">
+                <div class="skill-bar__header">
+                  <span>TypeScript / JS ESNext</span>
+                  <span>98%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" style="width: 98%;"></div></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar__header">
+                  <span>React / Next.js (App Router)</span>
+                  <span>95%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" style="width: 95%;"></div></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar__header">
+                  <span>Node.js / Express / Nest</span>
+                  <span>85%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" style="width: 85%;"></div></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar__header">
+                  <span>Performance / Web Vitals</span>
+                  <span>99%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" style="width: 99%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tile 2: Architecture -->
+          <div class="bento-card fade-up">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              </div>
+              <h3 class="bento-card__title">Архитектурный подход</h3>
+              <p class="bento-card__desc">Чистая архитектура (FSD), TDD/E2E тестирование, автоматизация CI/CD пайплайнов и мониторинг ошибок.</p>
+            </div>
+            <div class="tags-cloud">
+              <span class="tag-item">FSD</span>
+              <span class="tag-item">CI/CD</span>
+              <span class="tag-item">Vitest/Playwright</span>
+              <span class="tag-item">Docker</span>
+              <span class="tag-item">OpenAPI</span>
+            </div>
+          </div>
+
+          <!-- Tile 3: Stats -->
+          <div class="bento-card fade-up">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <h3 class="bento-card__title">Инженерный опыт</h3>
+              <p class="bento-card__desc">Отказоустойчивые веб-приложения и финтех сервисы в продакшене.</p>
+            </div>
+            <div class="bento-card__big-stat">7+ лет</div>
+          </div>
+
+          <!-- Tile 4: Current Focus -->
+          <div class="bento-card bento-card--large fade-up">
+            <div>
+              <div class="bento-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+              </div>
+              <h3 class="bento-card__title">Текущий R&D фокус</h3>
+              <p class="bento-card__desc">Интеграция Rust и WebAssembly в клиенты для переноса тяжелых математических расчетов и аудио/видео обработки прямо в браузер без оверхеда на сеть.</p>
+            </div>
+            <div class="tags-cloud">
+              <span class="tag-item">Rust</span>
+              <span class="tag-item">WebAssembly (WASM)</span>
+              <span class="tag-item">Edge Computing</span>
+              <span class="tag-item">Web Workers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       PROJECTS SECTION
+       ========================================================================== */
+    -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header fade-up">
+          <div class="section-badge">Selected Case Studies</div>
+          <h2 class="section-title">Избранные проекты</h2>
+          <p class="section-subtitle">Кейсы с фокусом на оптимизацию узких мест архитектуры и бизнес-результат.</p>
+        </div>
+
+        <div class="projects-list">
+          <!-- Project 1 -->
+          <article class="project-card fade-up">
+            <div class="project-card__mockup">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Интерфейс FinTech Dashboard" loading="lazy" width="800" height="450">
+            </div>
+            <div class="project-card__content">
+              <h3 class="project-card__title">Apex Financial Platform</h3>
+              <p class="project-card__desc">
+                Масштабируемый трейдинг-дашборд с отрисовкой более 10,000 обновлений стакана котировок в секунду через WebSockets и Canvas. Устранены мемори-лики и блокировки основного потока.
+              </p>
+              <div class="tags-cloud">
+                <span class="tag-item">Next.js 14</span>
+                <span class="tag-item">TypeScript</span>
+                <span class="tag-item">Canvas API</span>
+                <span class="tag-item">WebSockets</span>
+              </div>
+              <div class="project-card__metrics">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                <span>Стабильные 60 FPS при пиковых нагрузках, INP &lt; 40ms</span>
+              </div>
+              <div class="project-card__links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-card__link">
+                  <span>GitHub</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 </a>
-
-                <!-- Mobile Menu Button -->
-                <button id="menu-btn" aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-lg flex items-center justify-center bg-slate-100 dark:bg-slate-800">
-                    <i class="fa-solid fa-bars text-lg"></i>
-                </button>
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="project-card__link">
+                  <span>Live Preview</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
             </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card fade-up">
+            <div class="project-card__mockup">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Платформа аналитики данных" loading="lazy" width="800" height="450">
+            </div>
+            <div class="project-card__content">
+              <h3 class="project-card__title">Nexus Cloud Analytics</h3>
+              <p class="project-card__desc">
+                Переработка архитектуры корпоративной платформы с легаси монолита на изолированные микрофронтенды. Настроена гранулярная предзагрузка чанков и сбор метрик в реальном времени.
+              </p>
+              <div class="tags-cloud">
+                <span class="tag-item">React</span>
+                <span class="tag-item">Module Federation</span>
+                <span class="tag-item">Tailwind CSS</span>
+                <span class="tag-item">GraphQL</span>
+              </div>
+              <div class="project-card__metrics">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                <span>Ускорение LCP на 48%, бандл сокращен в 2.4 раза</span>
+              </div>
+              <div class="project-card__links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-card__link">
+                  <span>GitHub</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="project-card__link">
+                  <span>Live Preview</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       EXPERIENCE & ABOUT SECTION
+       ========================================================================== -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header fade-up">
+          <div class="section-badge">Career & Background</div>
+          <h2 class="section-title">Опыт и философия</h2>
+          <p class="section-subtitle">Проверенный трек-рекорд создания высоконагруженных интерфейсов от стартапа до Enterprise.</p>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 right-0 bg-white dark:bg-[#030712] border-b border-slate-200 dark:border-slate-800 px-6 py-6 space-y-4 shadow-xl">
-            <a href="#about" class="block text-lg font-medium mobile-link">About</a>
-            <a href="#skills" class="block text-lg font-medium mobile-link">Skills</a>
-            <a href="#projects" class="block text-lg font-medium mobile-link">Projects</a>
-            <a href="#experience" class="block text-lg font-medium mobile-link">Experience</a>
-            <a href="#contact" class="block text-lg font-medium mobile-link">Contact</a>
-            <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
-                <a href="#contact" class="w-full flex items-center justify-center py-3 text-white bg-brand-600 rounded-xl font-semibold shadow-lg">Hire Me</a>
+        <div class="experience-grid">
+          <!-- Timeline -->
+          <div class="timeline fade-up">
+            <div class="timeline-item">
+              <div class="timeline-item__period">2022 — ПО НАСТ. ВРЕМЯ</div>
+              <div class="timeline-item__role">Lead / Staff Frontend Architect</div>
+              <div class="timeline-item__company">Global Tech Enterprise</div>
+              <p class="timeline-item__desc">
+                Руководство кросс-функциональной командой фронтенда (12 инженеров). Проектирование единой дизайн-системы компании, внедрение строгих Performance Budgets.
+              </p>
             </div>
-        </div>
-    </header>
 
-    <main class="overflow-hidden">
-
-        <!-- ==================== HERO SECTION ==================== -->
-        <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 flex items-center justify-center">
-            <!-- Background glow -->
-            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[600px] h-[350px] md:h-[600px] bg-brand-500/15 rounded-full blur-3xl pointer-events-none -z-10"></div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-                    <!-- Left Column: Typography -->
-                    <div class="md:col-span-7 space-y-6 text-center md:text-left">
-                        <!-- Badge -->
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold tracking-wide">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            Open to new opportunities
-                        </div>
-
-                        <!-- H1 -->
-                        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
-                            Hi, I'm <span class="bg-gradient-to-r from-brand-600 to-violet-500 bg-clip-text text-transparent">Alex Smirnov</span> <br>
-                            Full-Stack Developer
-                        </h1>
-
-                        <!-- Subtitle -->
-                        <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto md:mx-0 font-normal">
-                            I craft high-performance, scalable web applications with exquisite UI/UX design, bridging technical excellence with exceptional user experiences.
-                        </p>
-
-                        <!-- CTA Actions -->
-                        <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-2">
-                            <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white bg-brand-600 rounded-2xl shadow-xl shadow-brand-500/25 hover:bg-brand-700 hover:scale-105 transition-all">
-                                Explore Projects <i class="fa-solid fa-arrow-down text-sm"></i>
-                            </a>
-                            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold bg-slate-200/70 dark:bg-slate-800/70 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-2xl transition-all">
-                                <i class="fa-solid fa-download text-sm"></i> Download CV
-                            </a>
-                        </div>
-
-                        <!-- Social Links -->
-                        <div class="flex items-center justify-center md:justify-start gap-4 pt-4 text-slate-500 dark:text-slate-400">
-                            <span class="text-xs uppercase font-bold tracking-wider text-slate-400">Follow me:</span>
-                            <a href="https://github.com" target="_blank" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center hover:text-brand-600 dark:hover:text-brand-400 hover:scale-110 transition-all"><i class="fa-brands fa-github text-lg"></i></a>
-                            <a href="https://linkedin.com" target="_blank" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center hover:text-brand-600 dark:hover:text-brand-400 hover:scale-110 transition-all"><i class="fa-brands fa-linkedin-in text-lg"></i></a>
-                            <a href="https://telegram.org" target="_blank" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center hover:text-brand-600 dark:hover:text-brand-400 hover:scale-110 transition-all"><i class="fa-brands fa-telegram text-lg"></i></a>
-                            <a href="https://x.com" target="_blank" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center hover:text-brand-600 dark:hover:text-brand-400 hover:scale-110 transition-all"><i class="fa-brands fa-x-twitter text-lg"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Visual / Bento Mini Card -->
-                    <div class="md:col-span-5 relative flex justify-center">
-                        <div class="relative w-full max-w-sm aspect-square rounded-3xl bg-gradient-to-tr from-brand-600/20 to-violet-500/20 p-2 border border-slate-200/60 dark:border-slate-800/60 backdrop-blur-xl shadow-2xl">
-                            <div class="w-full h-full rounded-2xl bg-slate-900 overflow-hidden relative flex flex-col items-center justify-center text-center p-6 group">
-                                <div class="absolute inset-0 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:16px_16px] opacity-2"></div>
-                                <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-brand-500 to-violet-600 p-1 mb-4 shadow-xl group-hover:scale-105 transition-transform duration-500">
-                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=500" alt="Alex Smirnov" class="w-full h-full object-cover rounded-xl">
-                                </div>
-                                <h3 class="text-xl font-bold text-white">Alex Smirnov</h3>
-                                <p class="text-sm text-slate-400 mb-4">Full-Stack Architect</p>
-                                <div class="flex flex-wrap gap-2 justify-center">
-                                    <span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs text-slate-200 font-medium">React</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs text-slate-200 font-medium">Node.js</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs text-slate-200 font-medium">TypeScript</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="timeline-item">
+              <div class="timeline-item__period">2020 — 2022</div>
+              <div class="timeline-item__role">Senior Frontend Engineer</div>
+              <div class="timeline-item__company">FinTech Solutions</div>
+              <p class="timeline-item__desc">
+                Разработка клиентской части крипто- и фиатного шлюза. Полный переход на Next.js SSR, оптимизация TTFB и LCP.
+              </p>
             </div>
-        </section>
 
-        <!-- ==================== ABOUT & TECH STACK ==================== -->
-        <section id="about" class="py-20 bg-slate-50/50 dark:bg-slate-900/40 border-y border-slate-200/50 dark:border-slate-800/50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">About & Expertise</h2>
-                    <p class="text-slate-600 dark:text-slate-400 text-lg">Passionate about clean architecture, performance optimization, and building products that make an impact.</p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    <!-- Bio -->
-                    <div class="lg:col-span-5 space-y-6 text-slate-600 dark:text-slate-300">
-                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Engineering with purpose & precision</h3>
-                        <p>
-                            I have over 5 years of experience building robust web solutions, from high-load microservices to responsive, accessible client interfaces. My philosophy centers on modularity, test-driven mindset, and unwavering attention to design details.
-                        </p>
-                        <p>
-                            When I'm not writing code, you can find me contributing to open-source projects, writing technical articles, or exploring generative AI integration in web applications.
-                        </p>
-                        <div class="grid grid-cols-2 gap-4 pt-4">
-                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                                <span class="block text-3xl font-extrabold text-brand-600 mb-1">5+</span>
-                                <span class="text-sm text-slate-500 font-medium">Years Experience</span>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                                <span class="block text-3xl font-extrabold text-brand-600 mb-1">40+</span>
-                                <span class="text-sm text-slate-500 font-medium">Projects Completed</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tech Stack Grid -->
-                    <div id="skills" class="lg:col-span-7 space-y-6">
-                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Tech Stack</h3>
-                        
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                            <!-- Frontend -->
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-brands fa-react text-4xl text-sky-400 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">React / Next.js</span>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-brands fa-js text-4xl text-yellow-400 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">TypeScript</span>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-solid fa-wind text-4xl text-teal-400 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">Tailwind CSS</span>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-brands fa-vuejs text-4xl text-emerald-500 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">Vue.js</span>
-                            </div>
-
-                            <!-- Backend -->
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-brands fa-node-js text-4xl text-green-500 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">Node.js</span>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-solid fa-server text-4xl text-indigo-500 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">Express / Nest</span>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-solid fa-database text-4xl text-blue-500 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">PostgreSQL</span>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-solid fa-fire text-4xl text-amber-500 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">Firebase</span>
-                            </div>
-
-                            <!-- DevOps & Tools -->
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-brands fa-docker text-4xl text-blue-400 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">Docker</span>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-brands fa-git-alt text-4xl text-orange-500 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">Git & CI/CD</span>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-solid fa-cloud text-4xl text-sky-500 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">AWS / Vercel</span>
-                            </div>
-                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center text-center gap-3 hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-lg transition-all group">
-                                <i class="fa-solid fa-terminal text-4xl text-slate-500 group-hover:scale-110 transition-transform"></i>
-                                <span class="font-semibold text-sm">Linux / Bash</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="timeline-item">
+              <div class="timeline-item__period">2018 — 2020</div>
+              <div class="timeline-item__role">Frontend Developer</div>
+              <div class="timeline-item__company">Digital Scale Agency</div>
+              <p class="timeline-item__desc">
+                Разработка десятков высокоскоростных SPA/PWA для международных клиентов. Создание кастомных UI библиотек на чистом JS/CSS.
+              </p>
             </div>
-        </section>
+          </div>
 
-        <!-- ==================== FEATURED PROJECTS (Bento Grid) ==================== -->
-        <section id="projects" class="py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Featured Projects</h2>
-                    <p class="text-slate-600 dark:text-slate-400 text-lg">A selection of my recent works, highlighting technical capability and design acuity.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
-                    <!-- Project 1 (Bento Big) -->
-                    <div class="md:col-span-8 group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
-                        <div class="relative overflow-hidden aspect-video sm:aspect-[16/9] bg-slate-100 dark:bg-slate-800">
-                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200" alt="Project 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
-                            <div>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">React</span>
-                                    <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Next.js</span>
-                                    <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Tailwind</span>
-                                </div>
-                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Nexus SaaS Dashboard</h3>
-                                <p class="text-slate-600 dark:text-slate-400">An advanced financial analytics dashboard with real-time data streaming, dark/light themes, and complex data visualization components.</p>
-                            </div>
-                            <div class="flex items-center gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-                                    Live Demo <i class="fa-solid fa-arrow-right-long"></i>
-                                </a>
-                                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-                                    <i class="fa-brands fa-github"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2 -->
-                    <div class="md:col-span-4 group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
-                        <div class="relative overflow-hidden aspect-video bg-slate-100 dark:bg-slate-800">
-                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800" alt="Project 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                            <div>
-                                <div class="flex flex-wrap gap-2 mb-3">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Node.js</span>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">PostgreSQL</span>
-                                </div>
-                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">DevFlow API Gateway</h3>
-                                <p class="text-slate-600 dark:text-slate-400 text-sm">High-performance microservices gateway built with NestJS supporting robust rate-limiting and JWT auth.</p>
-                            </div>
-                            <div class="flex items-center gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-                                    Live Demo <i class="fa-solid fa-arrow-right-long"></i>
-                                </a>
-                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-                                    <i class="fa-brands fa-github"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3 -->
-                    <div class="md:col-span-4 group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
-                        <div class="relative overflow-hidden aspect-video bg-slate-100 dark:bg-slate-800">
-                            <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=800" alt="Project 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                            <div>
-                                <div class="flex flex-wrap gap-2 mb-3">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Vue.js</span>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Tailwind</span>
-                                </div>
-                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Pulse AI Chat</h3>
-                                <p class="text-slate-600 dark:text-slate-400 text-sm">An intuitive conversational UI integrated with OpenAI APIs, featuring markdown rendering and stream responses.</p>
-                            </div>
-                            <div class="flex items-center gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-                                    Live Demo <i class="fa-solid fa-arrow-right-long"></i>
-                                </a>
-                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-                                    <i class="fa-brands fa-github"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 4 (Bento Big) -->
-                    <div class="md:col-span-8 group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
-                        <div class="relative overflow-hidden aspect-video sm:aspect-[16/9] bg-slate-100 dark:bg-slate-800">
-                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200" alt="Project 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
-                            <div>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">TypeScript</span>
-                                    <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">Docker</span>
-                                    <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">AWS</span>
-                                </div>
-                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">E-Commerce Cloud Platform</h3>
-                                <p class="text-slate-600 dark:text-slate-400">Scalable headless e-commerce backend with Stripe payment processing, Redis caching layer, and admin panel.</p>
-                            </div>
-                            <div class="flex items-center gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-                                    Live Demo <i class="fa-solid fa-arrow-right-long"></i>
-                                </a>
-                                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-                                    <i class="fa-brands fa-github"></i> GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          <!-- About Philosophy Card -->
+          <div class="about-card fade-up">
+            <div class="about-card__profile">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=80" alt="Алексей Смирнов" class="about-card__avatar" width="68" height="68">
+              <div>
+                <h3 class="about-card__name">Алексей Смирнов</h3>
+                <div class="about-card__title">Архитектор фронтенд-систем</div>
+              </div>
             </div>
-        </section>
-
-        <!-- ==================== EXPERIENCE / TIMELINE ==================== -->
-        <section id="experience" class="py-20 bg-slate-50/50 dark:bg-slate-900/40 border-y border-slate-200/50 dark:border-slate-800/50">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Work Experience</h2>
-                    <p class="text-slate-600 dark:text-slate-400 text-lg">My professional journey and key achievements in software engineering.</p>
-                </div>
-
-                <div class="relative border-l border-slate-300 dark:border-slate-800 ml-4 sm:ml-8 space-y-12">
-                    <!-- Item 1 -->
-                    <div class="relative pl-8 sm:pl-10 group">
-                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 border-4 border-slate-50 dark:border-[#030712] group-hover:scale-125 transition-transform"></div>
-                        <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Senior Full-Stack Developer</h3>
-                                <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold w-fit">2022 — Present</span>
-                            </div>
-                            <h4 class="text-sm font-semibold text-slate-500 mb-4">TechCorp Solutions • Remote</h4>
-                            <ul class="space-y-2 text-slate-600 dark:text-slate-400 text-sm list-disc pl-4">
-                                <li>Led a cross-functional team of 6 engineers to build a flagship analytics product, increasing user retention by 28%.</li>
-                                <li>Migrated legacy monolithic frontend to Next.js, reducing average page load times by 45%.</li>
-                                <li>Implemented CI/CD pipelines via GitHub Actions, decreasing deployment failure rates by 60%.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Item 2 -->
-                    <div class="relative pl-8 sm:pl-10 group">
-                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 border-4 border-slate-50 dark:border-[#030712] group-hover:scale-125 transition-transform"></div>
-                        <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Full-Stack Engineer</h3>
-                                <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold w-fit">2020 — 2022</span>
-                            </div>
-                            <h4 class="text-sm font-semibold text-slate-500 mb-4">WebCraft Digital • San Francisco, CA</h4>
-                            <ul class="space-y-2 text-slate-600 dark:text-slate-400 text-sm list-disc pl-4">
-                                <li>Developed and maintained RESTful APIs and microservices using Node.js, Express, and PostgreSQL.</li>
-                                <li>Designed responsive, highly interactive user interfaces using React, Redux, and Tailwind CSS.</li>
-                                <li>Optimized database queries and added Redis caching layer, boosting API response speed by 35%.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Item 3 -->
-                    <div class="relative pl-8 sm:pl-10 group">
-                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 border-4 border-slate-50 dark:border-[#030712] group-hover:scale-125 transition-transform"></div>
-                        <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Frontend Developer</h3>
-                                <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold w-fit">2019 — 2020</span>
-                            </div>
-                            <h4 class="text-sm font-semibold text-slate-500 mb-4">PixelStudio • Startup</h4>
-                            <ul class="space-y-2 text-slate-600 dark:text-slate-400 text-sm list-disc pl-4">
-                                <li>Built modern landing pages and e-commerce storefronts using Vue.js and modern JavaScript.</li>
-                                <li>Ensured cross-browser compatibility and strict adherence to WCAG accessibility guidelines.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== CONTACT SECTION ==================== -->
-        <section id="contact" class="py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <!-- Info -->
-                    <div class="lg:col-span-5 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold tracking-wide">
-                            Get in Touch
-                        </div>
-                        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Let's create something awesome together.</h2>
-                        <p class="text-slate-600 dark:text-slate-400 text-lg">
-                            Have a project in mind, a potential role, or just want to chat? Drop me a message and I'll get back to you within 24 hours.
-                        </p>
-
-                        <div class="space-y-4 pt-4">
-                            <a href="mailto:alex.smirnov.dev@example.com" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all group">
-                                <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                                    <i class="fa-solid fa-envelope"></i>
-                                </div>
-                                <div>
-                                    <span class="block text-xs font-bold text-slate-400 uppercase">Email</span>
-                                    <span class="font-semibold text-slate-900 dark:text-white">alex.smirnov.dev@example.com</span>
-                                </div>
-                            </a>
-
-                            <a href="https://t.me" target="_blank" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all group">
-                                <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                                    <i class="fa-brands fa-telegram"></i>
-                                </div>
-                                <div>
-                                    <span class="block text-xs font-bold text-slate-400 uppercase">Telegram</span>
-                                    <span class="font-semibold text-slate-900 dark:text-white">@alex_smirnov_dev</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Form -->
-                    <div class="lg:col-span-7">
-                        <div class="p-8 sm:p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl">
-                            <form id="contact-form" class="space-y-6">
-                                <div>
-                                    <label for="name" class="block text-sm font-semibold mb-2">Your Name</label>
-                                    <input type="text" id="name" required class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 transition-colors" placeholder="John Doe">
-                                </div>
-
-                                <div>
-                                    <label for="email" class="block text-sm font-semibold mb-2">Your Email</label>
-                                    <input type="email" id="email" required class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 transition-colors" placeholder="john@example.com">
-                                </div>
-
-                                <div>
-                                    <label for="message" class="block text-sm font-semibold mb-2">Message</label>
-                                    <textarea id="message" rows="4" required class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 transition-colors resize-none" placeholder="Tell me about your project..."></textarea>
-                                </div>
-
-                                <button type="submit" id="submit-btn" class="w-full py-4 rounded-xl bg-brand-600 text-white font-semibold shadow-lg shadow-brand-500/25 hover:bg-brand-700 transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2">
-                                    <span>Send Message</span>
-                                    <i class="fa-solid fa-paper-plane text-sm"></i>
-                                </button>
-
-                                <div id="form-success" class="hidden text-center text-emerald-600 dark:text-emerald-400 font-semibold text-sm">
-                                    🎉 Thank you! Your message has been sent successfully.
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="py-12 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <!-- Copyright -->
-            <p class="text-sm text-slate-500">
-                © <span id="current-year"></span> Alex Smirnov. All rights reserved.
+            <p class="about-card__bio">
+              Я верю, что хороший интерфейс невидим: он мгновенно откликается, не дергает верстку и плавно ведет пользователя к цели. Моя работа — гарантировать это на уровне инфраструктуры кода, структуры данных и системного дизайна.
             </p>
-
-            <!-- Socials -->
-            <div class="flex items-center gap-4 text-slate-500">
-                <a href="https://github.com" target="_blank" class="hover:text-brand-600 transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
-                <a href="https://linkedin.com" target="_blank" class="hover:text-brand-600 transition-colors"><i class="fa-brands fa-linkedin-in text-lg"></i></a>
-                <a href="https://telegram.org" target="_blank" class="hover:text-brand-600 transition-colors"><i class="fa-brands fa-telegram text-lg"></i></a>
+            <div class="about-card__quote">
+              «Сложность должна оставаться в реализации, а простота и скорость — принадлежать пользователю.»
             </div>
-
-            <!-- Back to top -->
-            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-brand-600 transition-colors">
-                <span>Back to top</span>
-                <i class="fa-solid fa-arrow-up"></i>
-            </button>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
+  </main>
 
-    <!-- ==================== VANILLA JS ==================== -->
-    <script>
-        // 1. Theme Toggle
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        themeToggleBtn.addEventListener('click', () => {
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.theme = 'light';
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.theme = 'dark';
+  <!-- ==========================================================================
+     FOOTER & CONTACT
+     ========================================================================== -->
+  <footer class="footer" id="contact" role="contentinfo">
+    <div class="container">
+      <div class="footer__cta-wrapper fade-up">
+        <h2 class="footer__title">Есть интересный проект? Давайте обсудим</h2>
+        <p class="footer__subtitle">
+          Ищу задачи с высокими требованиями к качеству архитектуры, Core Web Vitals и надежности интерфейсов.
+        </p>
+
+        <div class="footer__actions">
+          <button class="btn btn--primary" id="copy-email-btn" type="button" aria-label="Скопировать email адрес">
+            <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span id="copy-email-text">alex.smirnov.dev@gmail.com</span>
+          </button>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            <span>Telegram</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="footer__copy">
+          Designed & Built by Алексей Смирнов. Vanilla HTML/CSS/JS. No frameworks harmed.
+        </div>
+        <div class="footer__socials">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="GitHub профиль">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="LinkedIn профиль">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+     VANILLA JAVASCRIPT (MODULAR / OPTIMIZED)
+     ========================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      /* 1. Theme Management */
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const sunIcon = themeToggleBtn.querySelector('.sun-icon');
+      const moonIcon = themeToggleBtn.querySelector('.moon-icon');
+
+      function updateThemeIcons(theme) {
+        if (theme === 'dark') {
+          sunIcon.style.display = 'block';
+          moonIcon.style.display = 'none';
+        } else {
+          sunIcon.style.display = 'none';
+          moonIcon.style.display = 'block';
+        }
+      }
+
+      function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+        updateThemeIcons(theme);
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        setTheme(nextTheme);
+      });
+
+      // Initialize icons on mount
+      updateThemeIcons(document.documentElement.getAttribute('data-theme'));
+
+      /* 2. Mobile Menu / Drawer */
+      const burgerBtn = document.getElementById('burger-menu');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      function toggleDrawer() {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        document.body.classList.toggle('scroll-lock', isOpen);
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      function closeDrawer() {
+        mobileDrawer.classList.remove('open');
+        document.body.classList.remove('scroll-lock');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      burgerBtn.addEventListener('click', toggleDrawer);
+      mobileLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+      /* 3. Intersection Observer: Fade-in-up animations */
+      const fadeElements = document.querySelectorAll('.fade-up');
+      if ('IntersectionObserver' in window) {
+        const appearObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
             }
+          });
+        }, {
+          threshold: 0.15,
+          rootMargin: '0px 0px -40px 0px'
         });
 
-        // 2. Mobile Menu Toggle
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+        fadeElements.forEach(el => appearObserver.observe(el));
+      } else {
+        // Fallback for older engines
+        fadeElements.forEach(el => el.classList.add('visible'));
+      }
 
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+      /* 4. Active Nav Highlighting on Scroll */
+      const sections = document.querySelectorAll('section[id], footer[id]');
+      const navLinks = document.querySelectorAll('.header__nav .nav-link');
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
             });
+          }
         });
+      }, {
+        threshold: 0.3
+      });
 
-        // 3. Current Year in Footer
-        document.getElementById('current-year').textContent = new Date().getFullYear();
+      sections.forEach(section => navObserver.observe(section));
 
-        // 4. Contact Form Handling
-        const contactForm = document.getElementById('contact-form');
-        const submitBtn = document.getElementById('submit-btn');
-        const formSuccess = document.getElementById('form-success');
+      /* 5. Clipboard API Copy with Feedback */
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailText = document.getElementById('copy-email-text');
+      const originalText = copyEmailText.textContent;
+      let timeoutId = null;
 
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            // Loading state
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Sending...';
-
-            setTimeout(() => {
-                submitBtn.classList.add('hidden');
-                formSuccess.classList.remove('hidden');
-                contactForm.reset();
-            }, 1200);
-        });
-    </script>
+      copyEmailBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(originalText);
+          copyEmailText.textContent = 'Скопировано в буфер!';
+          copyEmailBtn.style.borderColor = 'var(--accent)';
+          
+          if (timeoutId) clearTimeout(timeoutId);
+          timeoutId = setTimeout(() => {
+            copyEmailText.textContent = originalText;
+            copyEmailBtn.style.borderColor = '';
+          }, 2000);
+        } catch (err) {
+          console.error('Не удалось скопировать текст:', err);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
