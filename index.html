@@ -1,1006 +1,456 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Александр Волков — Lead Frontend Architect &amp; Product Engineer</title>
-  <meta name="description" content="Архитектура и разработка высоконагруженных веб-интерфейсов с фокусом на UX, метрики Core Web Vitals и надежность. Доступен для предложений.">
-  <link rel="canonical" href="https://example.com/">
-
-  <!-- OpenGraph -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://example.com/">
-  <meta property="og:title" content="Александр Волков — Lead Frontend Architect">
-  <meta property="og:description" content="Архитектура и разработка высоконагруженных веб-интерфейсов. Превращаю сложные технические задачи в элегантные бизнес-решения.">
-  <meta property="og:image" content="https://example.com/og-image.webp">
-
-  <!-- Twitter Cards -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Александр Волков — Lead Frontend Architect">
-  <meta name="twitter:description" content="Архитектура и разработка высоконагруженных веб-интерфейсов.">
-  <meta name="twitter:image" content="https://example.com/og-image.webp">
-
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-
-  <!-- FOUT Prevention: Critical Theme Execution -->
-  <script>
-    (function () {
-      const savedTheme = localStorage.getItem('theme');
-      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const theme = savedTheme || (systemDark ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
-
-  <!-- Structured Data: Schema.org -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Александр Волков",
-    "jobTitle": "Lead Frontend Architect",
-    "url": "https://example.com",
-    "sameAs": [
-      "https://github.com",
-      "https://linkedin.com",
-      "https://t.me"
-    ],
-    "knowsAbout": ["Web Architecture", "Frontend Development", "TypeScript", "React", "Next.js", "Performance Optimization"]
-  }
-  </script>
-
-  <style>
-    /* CSS Variables & Tokens */
-    :root {
-      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-
-      --bg: #090a0f;
-      --bg-surface: #11131a;
-      --bg-card: rgba(22, 25, 35, 0.75);
-      --bg-card-hover: rgba(28, 33, 46, 0.85);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(56, 189, 248, 0.3);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-hover: #0284c7;
-      --accent: #10b981;
-      --accent-glow: rgba(16, 185, 129, 0.2);
-      --nav-bg: rgba(9, 10, 15, 0.75);
-      --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
-      --radius: 14px;
-      --transition: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-card: rgba(255, 255, 255, 0.85);
-      --bg-card-hover: rgba(241, 245, 249, 1);
-      --border: rgba(0, 0, 0, 0.08);
-      --border-accent: rgba(2, 132, 199, 0.3);
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --accent: #059669;
-      --accent-glow: rgba(5, 150, 105, 0.15);
-      --nav-bg: rgba(248, 250, 252, 0.8);
-      --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.06);
-    }
-
-    /* Reset & Base */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-      overflow-x: hidden;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      transition: background-color var(--transition), color var(--transition);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: color var(--transition);
-    }
-
-    button {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      color: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 3px;
-    }
-
-    /* Layout Constraints */
-    .container {
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Sticky Navigation */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      width: 100%;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background-color: var(--nav-bg);
-      border-bottom: 1px solid var(--border);
-      transition: border-color var(--transition);
-    }
-
-    .nav-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-    }
-
-    .logo {
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
-
-    .logo-bracket {
-      color: var(--primary);
-    }
-
-    .nav-list {
-      display: flex;
-      list-style: none;
-      gap: 1.75rem;
-    }
-
-    .nav-link {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .nav-link:hover {
-      color: var(--text-main);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      background-color: transparent;
-      color: var(--text-main);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--border-accent);
-      background-color: var(--bg-surface);
-    }
-
-    .theme-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      transition: all var(--transition);
-    }
-
-    .theme-toggle:hover {
-      color: var(--text-main);
-      border-color: var(--border-accent);
-    }
-
-    /* Icons */
-    .icon {
-      width: 1.25rem;
-      height: 1.25rem;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      flex-shrink: 0;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 6rem 0 4.5rem;
-      position: relative;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.4rem 0.9rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-      margin-bottom: 1.75rem;
-    }
-
-    .status-pulse {
-      width: 8px;
-      height: 8px;
-      background-color: var(--accent);
-      border-radius: 50%;
-      box-shadow: 0 0 0 0 var(--accent-glow);
-      animation: pulse 2s infinite ease-out;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    .hero-title {
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -1.5px;
-      margin-bottom: 1.25rem;
-    }
-
-    .text-gradient {
-      background: linear-gradient(135deg, var(--text-main) 30%, var(--primary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-desc {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 650px;
-      margin-bottom: 2.25rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .social-links {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      color: var(--text-muted);
-    }
-
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.9rem;
-      font-family: var(--font-mono);
-      padding: 0.35rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      transition: all var(--transition);
-    }
-
-    .social-link:hover {
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-
-    /* Bento Grid */
-    .section {
-      padding: 5rem 0;
-    }
-
-    .section-title {
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-subtitle {
-      color: var(--text-muted);
-      margin-bottom: 2.5rem;
-      font-size: 1rem;
-    }
-
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1.25rem;
-    }
-
-    .bento-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: border-color var(--transition), transform var(--transition);
-      position: relative;
-    }
-
-    .bento-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    .bento-span-8 { grid-column: span 8; }
-    .bento-span-4 { grid-column: span 4; }
-    .bento-span-12 { grid-column: span 12; }
-
-    .bento-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .tag-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      padding: 0.35rem 0.7rem;
-      border-radius: 6px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      text-align: center;
-    }
-
-    .metric-val {
-      font-size: 2.2rem;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      color: var(--primary);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .metric-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color var(--transition), transform var(--transition);
-    }
-
-    .project-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-3px);
-    }
-
-    .project-preview {
-      width: 100%;
-      height: 200px;
-      background-color: var(--bg-surface);
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .project-mockup {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .project-content {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .project-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.6rem;
-    }
-
-    .project-desc {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-bottom: 1.25rem;
-      flex-grow: 1;
-    }
-
-    .project-links {
-      display: flex;
-      gap: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .project-link {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .project-link:hover {
-      color: var(--primary);
-    }
-
-    /* Experience Timeline */
-    .timeline {
-      position: relative;
-      border-left: 1px solid var(--border);
-      margin-left: 0.75rem;
-      padding-left: 1.75rem;
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 2.5rem;
-    }
-
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: calc(-1.75rem - 4.5px);
-      top: 5px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--primary);
-    }
-
-    .timeline-period {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .timeline-role {
-      font-size: 1.15rem;
-      font-weight: 600;
-    }
-
-    .timeline-company {
-      color: var(--primary);
-      font-weight: 500;
-      font-size: 0.95rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .timeline-list {
-      list-style: none;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .timeline-list li {
-      position: relative;
-      padding-left: 1.25rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .timeline-list li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--primary);
-    }
-
-    /* Footer / Contact */
-    .footer {
-      padding: 5rem 0 3rem;
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
-    }
-
-    .contact-card {
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 4rem;
-    }
-
-    .email-container {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.5rem 0.75rem 0.5rem 1.25rem;
-      gap: 1rem;
-      margin: 1.75rem 0;
-    }
-
-    .email-text {
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      color: var(--text-main);
-    }
-
-    .copy-btn {
-      padding: 0.45rem 0.85rem;
-      border-radius: 6px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: all var(--transition);
-    }
-
-    .copy-btn:hover {
-      color: var(--text-main);
-      border-color: var(--border-accent);
-    }
-
-    .footer-bottom {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      border-top: 1px solid var(--border);
-      padding-top: 2rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .nav-list { display: none; }
-      .bento-span-8, .bento-span-4 { grid-column: span 12; }
-      .metrics-grid { grid-template-columns: 1fr; gap: 1rem; }
-      .hero { padding: 4rem 0 3rem; }
-      .hero-title { font-size: 2.25rem; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алекс | Senior Frontend Developer & UI/UX Designer</title>
+    <meta name="description" content="Портфолио профессионального Frontend-разработчика и UI/UX дизайнера. Создаю быстрые, адаптивные и современные веб-приложения.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Алекс | Senior Frontend Developer">
+    <meta property="og:description" content="Создаю современные веб-приложения с акцентом на производительность и UX.">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            border: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0f172a] dark:text-slate-100 font-sans antialiased selection:bg-blue-500 selection:text-white transition-colors duration-300">
 
-  <!-- Sticky Header -->
-  <header class="header">
-    <div class="container nav-wrapper">
-      <a href="#" class="logo" aria-label="На главную">
-        <span class="logo-bracket">&lt;</span>AlexVolkov /<span class="logo-bracket">&gt;</span>
-      </a>
-      
-      <nav aria-label="Основная навигация">
-        <ul class="nav-list">
-          <li><a href="#skills" class="nav-link">Стек</a></li>
-          <li><a href="#projects" class="nav-link">Проекты</a></li>
-          <li><a href="#experience" class="nav-link">Опыт</a></li>
-          <li><a href="#contact" class="nav-link">Контакты</a></li>
-        </ul>
-      </nav>
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/70 dark:bg-[#0f172a]/70 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-violet-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                    А
+                </div>
+                <span class="font-bold text-lg tracking-tight">Алекс.dev</span>
+            </a>
 
-      <div class="nav-actions">
-        <button type="button" class="theme-toggle" id="theme-btn" aria-label="Переключить тему">
-          <svg class="icon icon-sun" style="display:none;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <a href="#contact" class="btn btn-outline" target="_blank" rel="noopener noreferrer">CV.pdf</a>
-      </div>
-    </div>
-  </header>
+            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Обо мне</a>
+                <a href="#skills" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Навыки</a>
+                <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Проекты</a>
+                <a href="#contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Контакты</a>
+            </nav>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-      <div class="container">
-        <div class="status-badge">
-          <div class="status-pulse" aria-hidden="true"></div>
-          <span>Available for new projects</span>
-        </div>
-        <h1 class="hero-title">
-          Архитектура и разработка <br>
-          <span class="text-gradient">масштабируемых интерфейсов</span>
-        </h1>
-        <p class="hero-desc">
-          Lead Frontend Architect. Экспертиза в распределенных веб-приложениях, Web Performance и масштабируемых UI-системах. Фокус на UX, бизнес-метриках и стабильности платформы.
-        </p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Связаться</a>
-          <a href="#projects" class="btn btn-outline">Смотреть кейсы</a>
-        </div>
-        <div class="social-links">
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
-          </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Telegram">
-            <svg class="icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            Telegram
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bento Grid Section -->
-    <section class="section" id="skills">
-      <div class="container">
-        <h2 class="section-title">Стек и Компетенции</h2>
-        <p class="section-subtitle">Проектирование инженерных решений высокой сложности</p>
-
-        <div class="bento-grid">
-          <!-- Bento 1: Core Stack -->
-          <div class="bento-card bento-span-8">
-            <h3 class="bento-title">
-              <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              Core Engineering Stack
-            </h3>
-            <div class="tag-container">
-              <span class="tag">TypeScript (Strict)</span>
-              <span class="tag">React 18 / Next.js</span>
-              <span class="tag">Architecture &amp; State (Zustand, Effector)</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">GraphQL &amp; REST</span>
-              <span class="tag">Tailwind CSS / PostCSS</span>
-              <span class="tag">WebSockets / Web Workers</span>
-              <span class="tag">Vitest / Playwright</span>
-            </div>
-          </div>
-
-          <!-- Bento 2: Architecture & Patterns -->
-          <div class="bento-card bento-span-4">
-            <h3 class="bento-title">
-              <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-              System Design
-            </h3>
-            <div class="tag-container">
-              <span class="tag">Microfrontends (Module Fed.)</span>
-              <span class="tag">Design Tokens Engine</span>
-              <span class="tag">CI/CD Automation</span>
-              <span class="tag">A11y (WCAG 2.1 AA)</span>
-            </div>
-          </div>
-
-          <!-- Bento 3: Metrics -->
-          <div class="bento-card bento-span-12">
-            <div class="metrics-grid">
-              <div>
-                <span class="metric-val">8+</span>
-                <span class="metric-label">Лет промышленного опыта</span>
-              </div>
-              <div>
-                <span class="metric-val">100/100</span>
-                <span class="metric-label">Google Lighthouse Core Vitals</span>
-              </div>
-              <div>
-                <span class="metric-val">&lt; 0.8s</span>
-                <span class="metric-label">First Contentful Paint (P95)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="section" id="projects">
-      <div class="container">
-        <h2 class="section-title">Ключевые проекты</h2>
-        <p class="section-subtitle">Реализация бизнес-задач с высокими требованиями к SLA</p>
-
-        <div class="projects-grid">
-          <!-- Project 1 -->
-          <article class="project-card">
-            <div class="project-preview">
-              <svg class="project-mockup" viewBox="0 0 400 200" preserveAspectRatio="none">
-                <rect width="400" height="200" fill="var(--bg-surface)"/>
-                <line x1="40" y1="50" x2="160" y2="50" stroke="var(--primary)" stroke-width="4"/>
-                <rect x="40" y="70" width="320" height="15" rx="4" fill="var(--border)"/>
-                <rect x="40" y="95" width="220" height="15" rx="4" fill="var(--border)"/>
-                <rect x="40" y="130" width="80" height="28" rx="6" fill="var(--border-accent)"/>
-              </svg>
-            </div>
-            <div class="project-content">
-              <div class="project-tags">
-                <span class="tag">Next.js</span>
-                <span class="tag">Module Federation</span>
-                <span class="tag">WebSockets</span>
-              </div>
-              <h3 class="project-title">Fintech Analytics Dashboard</h3>
-              <p class="project-desc">
-                <strong>Проблема:</strong> Задержки рендеринга больших объемов потоковых котировок (10k+ тиков/сек).<br>
-                <strong>Решение:</strong> Внедрение виртуализации деревьев и расчет дельт данных в Web Workers.<br>
-                <strong>Результат:</strong> LCP снижен до 0.7с, нагрузка на CPU пользователя упала на 45%.
-              </p>
-              <div class="project-links">
-                <a href="https://example.com" class="project-link" target="_blank" rel="noopener noreferrer">
-                  Live Demo
-                  <svg class="icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" aria-label="Переключить тему" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-lg shadow-blue-600/25 transition-all hover:scale-105">
+                    Связаться
                 </a>
-                <a href="https://github.com" class="project-link" target="_blank" rel="noopener noreferrer">Source Code</a>
-              </div>
+                <button id="mobile-menu-button" aria-label="Меню" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
             </div>
-          </article>
+        </div>
 
-          <!-- Project 2 -->
-          <article class="project-card">
-            <div class="project-preview">
-              <svg class="project-mockup" viewBox="0 0 400 200" preserveAspectRatio="none">
-                <rect width="400" height="200" fill="var(--bg-surface)"/>
-                <circle cx="200" cy="100" r="40" stroke="var(--primary)" stroke-width="2" fill="none"/>
-                <rect x="140" y="155" width="120" height="12" rx="4" fill="var(--border)"/>
-              </svg>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white dark:bg-[#1e293b] border-b border-slate-200 dark:border-slate-800 p-6 shadow-xl transition-all">
+            <nav class="flex flex-col gap-4 font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="mobile-link hover:text-blue-600 dark:hover:text-blue-400">Обо мне</a>
+                <a href="#skills" class="mobile-link hover:text-blue-600 dark:hover:text-blue-400">Навыки</a>
+                <a href="#projects" class="mobile-link hover:text-blue-600 dark:hover:text-blue-400">Проекты</a>
+                <a href="#contact" class="mobile-link hover:text-blue-600 dark:hover:text-blue-400">Контакты</a>
+                <a href="#contact" class="mobile-link mt-2 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-blue-600 text-white font-medium">Связаться</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="overflow-hidden">
+        <!-- Hero Section -->
+        <section class="min-h-screen pt-32 pb-16 flex items-center relative">
+            <div class="absolute inset-0 -z-10 flex items-center justify-center opacity-30 dark:opacity-20">
+                <div class="w-[500px] h-[500px] bg-gradient-to-tr from-blue-600 to-violet-600 rounded-full blur-[120px]"></div>
             </div>
-            <div class="project-content">
-              <div class="project-tags">
-                <span class="tag">Design Tokens</span>
-                <span class="tag">Monorepo</span>
-                <span class="tag">Turborepo</span>
-              </div>
-              <h3 class="project-title">Enterprise Design System</h3>
-              <p class="project-desc">
-                <strong>Проблема:</strong> Рассинхронизация UI-компонентов между 6 независимыми продуктовыми командами.<br>
-                <strong>Решение:</strong> Единая headless-библиотека токенов и доступных компонентов по стандарту WAI-ARIA.<br>
-                <strong>Результат:</strong> Time-to-Market новых фичей сокращен в 2.5 раза.
-              </p>
-              <div class="project-links">
-                <a href="https://example.com" class="project-link" target="_blank" rel="noopener noreferrer">
-                  Live Demo
-                  <svg class="icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-medium text-sm border border-blue-500/20">
+                            <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse"></span>
+                            Доступен для новых проектов
+                        </div>
+                        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+                            Привет, я Алекс. <br>
+                            <span class="bg-gradient-to-r from-blue-600 via-indigo-500 to-violet-600 bg-clip-text text-transparent">Senior Frontend Developer</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0">
+                            Создаю высокопроизводительные веб-приложения с исключительным пользовательским опытом. Помогаю бизнесу масштабироваться через современные технологии и чистый дизайн.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-xl shadow-blue-600/25 transition-all hover:scale-105">
+                                Смотреть проекты
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold transition-all">
+                                Скачать резюме
+                                <i data-lucide="download" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-72 h-72 sm:w-96 sm:h-96">
+                            <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-blue-600 to-violet-600 rotate-6 opacity-30 blur-xl"></div>
+                            <div class="relative w-full h-full rounded-3xl overflow-hidden border-2 border-slate-200 dark:border-slate-800 shadow-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                                <i data-lucide="code" class="w-32 h-32 text-blue-600 dark:text-blue-400 opacity-80"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 bg-slate-100/50 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Навыки и стек</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Технологии, которые я использую ежедневно для создания качественных продуктов.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Frontend -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+                            <i data-lucide="layout" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-3">Frontend</h3>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>React / Next.js</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>TypeScript / JavaScript (ES6+)</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>Tailwind CSS / SCSS</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>HTML5 / CSS3 / WebGL</li>
+                        </ul>
+                    </div>
+
+                    <!-- Backend -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-4">
+                            <i data-lucide="server" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-3">Backend</h3>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-600"></span>Node.js / Express</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-600"></span>REST API / GraphQL</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-600"></span>PostgreSQL / MongoDB</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-600"></span>Firebase / Supabase</li>
+                        </ul>
+                    </div>
+
+                    <!-- Tools & DevOps -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-3">Tools & DevOps</h3>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Git / GitHub Actions</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Docker / Vercel</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Webpack / Vite</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Jest / Cypress</li>
+                        </ul>
+                    </div>
+
+                    <!-- Design -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="figma" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-3">Design</h3>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Figma / FigJam</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>UI/UX Prototyping</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Design Systems</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Responsive Web Design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects -->
+        <section id="projects" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Избранные работы</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Некоторые из моих последних коммерческих и пет-проектов.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Project 1 -->
+                    <article class="group rounded-3xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="aspect-video bg-slate-200 dark:bg-slate-800 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-violet-600/20 group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
+                                <i data-lucide="layout-template" class="w-16 h-16 text-slate-400 dark:text-slate-600"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-8 space-y-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-semibold">React</span>
+                                <span class="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-semibold">TypeScript</span>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">Tailwind</span>
+                            </div>
+                            <h3 class="text-xl font-bold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">E-Commerce Dashboard</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                                Современная аналитическая панель для интернет-магазина с возможностью отслеживания продаж в реальном времени и графиками.
+                            </p>
+                            <div class="flex items-center gap-4 pt-2">
+                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+                                </a>
+                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="group rounded-3xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="aspect-video bg-slate-200 dark:bg-slate-800 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-violet-600/20 to-pink-600/20 group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
+                                <i data-lucide="smartphone" class="w-16 h-16 text-slate-400 dark:text-slate-600"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-8 space-y-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-semibold">Next.js</span>
+                                <span class="px-3 py-1 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400 text-xs font-semibold">GraphQL</span>
+                                <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-semibold">Prisma</span>
+                            </div>
+                            <h3 class="text-xl font-bold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">SaaS Task Manager</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                                Инструмент для управления проектами и командной работы с досками Канбан, чатом и интеграцией облачных хранилищ.
+                            </p>
+                            <div class="flex items-center gap-4 pt-2">
+                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+                                </a>
+                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-slate-100/50 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6 space-y-6">
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Обо мне и опыт</h2>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Привет! Я профессиональный разработчик с более чем 5-летним опытом создания веб-интерфейсов. Мой путь начался с верстки простых сайтов и перерос в проектирование сложных масштабируемых архитектур.
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Я уделяю особое внимание деталям, доступности (a11y) и скорости загрузки приложений. Верю, что лучший код — это понятный код, а лучший дизайн — тот, который решает задачи пользователя.
+                        </p>
+                        
+                        <div class="space-y-4 pt-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-1">
+                                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-base">Senior Frontend Developer</h3>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">TechCorp • 2021 — Настоящее время</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 mt-1">
+                                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-base">Frontend Developer</h3>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">WebAgency • 2019 — 2021</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 grid sm:grid-cols-2 gap-6">
+                        <div class="p-8 rounded-3xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 text-center space-y-2 shadow-sm">
+                            <span class="block text-4xl sm:text-5xl font-extrabold text-blue-600 dark:text-blue-400">5+</span>
+                            <span class="text-slate-600 dark:text-slate-400 font-medium">Лет опыта</span>
+                        </div>
+                        <div class="p-8 rounded-3xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 text-center space-y-2 shadow-sm">
+                            <span class="block text-4xl sm:text-5xl font-extrabold text-violet-600 dark:text-violet-400">40+</span>
+                            <span class="text-slate-600 dark:text-slate-400 font-medium">Проектов под ключ</span>
+                        </div>
+                        <div class="p-8 rounded-3xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 text-center space-y-2 shadow-sm">
+                            <span class="block text-4xl sm:text-5xl font-extrabold text-emerald-600 dark:text-emerald-400">100%</span>
+                            <span class="text-slate-600 dark:text-slate-400 font-medium">Довольных клиентов</span>
+                        </div>
+                        <div class="p-8 rounded-3xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 text-center space-y-2 shadow-sm">
+                            <span class="block text-4xl sm:text-5xl font-extrabold text-amber-600 dark:text-amber-400">24/7</span>
+                            <span class="text-slate-600 dark:text-slate-400 font-medium">Поддержка связи</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12">
+                    <div class="lg:col-span-5 space-y-6">
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Давайте создадим что-то крутое вместе</h2>
+                        <p class="text-slate-600 dark:text-slate-400">
+                            Свяжитесь со мной любым удобным способом или заполните форму обратной связи. Я открыт для интересных предложений и проектов.
+                        </p>
+                        
+                        <div class="space-y-4 pt-4">
+                            <a href="mailto:alex@example.com" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors group">
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="mail" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-sm text-slate-500 dark:text-slate-400 font-medium">Email</span>
+                                    <span class="font-semibold text-slate-900 dark:text-slate-100">alex@example.com</span>
+                                </div>
+                            </a>
+
+                            <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors group">
+                                <div class="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="send" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-sm text-slate-500 dark:text-slate-400 font-medium">Telegram</span>
+                                    <span class="font-semibold text-slate-900 dark:text-slate-100">@alex_developer</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="p-8 rounded-3xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label for="name" class="block text-sm font-semibold">Ваше имя</label>
+                                    <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-blue-500 transition-colors" placeholder="Иван">
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="email" class="block text-sm font-semibold">Email</label>
+                                    <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-blue-500 transition-colors" placeholder="ivan@example.com">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label for="message" class="block text-sm font-semibold">Сообщение</label>
+                                <textarea id="message" rows="5" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-blue-500 transition-colors resize-none" placeholder="Расскажите о вашем проекте..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all hover:scale-[1.01]">
+                                Отправить сообщение
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-white dark:bg-[#1e293b] border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                © 2023–2024. Сделано с ❤️ разработчиком Алексом.
+            </p>
+            <div class="flex items-center gap-4 text-slate-600 dark:text-slate-300">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <i data-lucide="github" class="w-5 h-5"></i>
                 </a>
-                <a href="https://github.com" class="project-link" target="_blank" rel="noopener noreferrer">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3 -->
-          <article class="project-card">
-            <div class="project-preview">
-              <svg class="project-mockup" viewBox="0 0 400 200" preserveAspectRatio="none">
-                <rect width="400" height="200" fill="var(--bg-surface)"/>
-                <rect x="50" y="40" width="80" height="120" rx="4" fill="var(--border)"/>
-                <rect x="150" y="40" width="80" height="120" rx="4" fill="var(--border)"/>
-                <rect x="250" y="40" width="80" height="120" rx="4" fill="var(--border)"/>
-              </svg>
-            </div>
-            <div class="project-content">
-              <div class="project-tags">
-                <span class="tag">Edge Runtime</span>
-                <span class="tag">Next.js SSR</span>
-                <span class="tag">Redis</span>
-              </div>
-              <h3 class="project-title">E-Commerce Core Migration</h3>
-              <p class="project-desc">
-                <strong>Проблема:</strong> Низкий балл Core Web Vitals и просадка конверсии в поисковом трафике.<br>
-                <strong>Решение:</strong> Переход на Edge SSR с пререндерингом критических страниц и оптимизацией шрифтов.<br>
-                <strong>Результат:</strong> Рост органического трафика на 38%, Lighthouse SEO и Performance — 100/100.
-              </p>
-              <div class="project-links">
-                <a href="https://example.com" class="project-link" target="_blank" rel="noopener noreferrer">
-                  Live Demo
-                  <svg class="icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
                 </a>
-                <a href="https://github.com" class="project-link" target="_blank" rel="noopener noreferrer">Source Code</a>
-              </div>
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <i data-lucide="twitter" class="w-5 h-5"></i>
+                </a>
             </div>
-          </article>
         </div>
-      </div>
-    </section>
+    </footer>
 
-    <!-- Experience Timeline -->
-    <section class="section" id="experience">
-      <div class="container">
-        <h2 class="section-title">Опыт работы</h2>
-        <p class="section-subtitle">Карьерный трек и ключевой вклад в бизнес-показатели</p>
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
 
-        <div class="timeline">
-          <!-- Item 1 -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-period">2022 — НАСТОЯЩЕЕ ВРЕМЯ</div>
-            <div class="timeline-role">Principal / Lead Frontend Architect</div>
-            <div class="timeline-company">Global Scale Tech</div>
-            <ul class="timeline-list">
-              <li>Руководство кросс-функциональной платформенной командой из 14 инженеров.</li>
-              <li>Проектирование и внедрение перехода с монолита на модульную микросервисную UI-архитектуру.</li>
-              <li>Снижение совокупных затрат на серверный рендеринг за счет оптимизации гидратации и edge-кэширования.</li>
-            </ul>
-          </div>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
 
-          <!-- Item 2 -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-period">2019 — 2022</div>
-            <div class="timeline-role">Senior Software Engineer</div>
-            <div class="timeline-company">Fintech Solutions Lab</div>
-            <ul class="timeline-list">
-              <li>Оптимизация рендеринга сложных финансовых графиков на Canvas/WebGL.</li>
-              <li>Внедрение сквозного тестирования (Playwright/Vitest), сократившее число багов в релизе до минимума.</li>
-              <li>Менторинг мидл-разработчиков и проведение более 60 технических интервью.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+        // Check local storage or system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
 
-  <!-- Footer & Contact -->
-  <footer class="footer" id="contact">
-    <div class="container">
-      <div class="contact-card">
-        <h2 class="section-title">Есть проект или предложение?</h2>
-        <p class="section-subtitle">Открыт для интересных вызовов: контракт, аудит производительности или позиция Lead/Architect.</p>
-        
-        <div class="email-container">
-          <a href="mailto:alex.volkov.arch@example.com" class="email-text" id="email-address">alex.volkov.arch@example.com</a>
-          <button type="button" class="copy-btn" id="copy-btn" aria-label="Скопировать почту в буфер обмена">Скопировать</button>
-        </div>
+        themeToggle.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        });
 
-        <div class="hero-actions" style="justify-content: center;">
-          <a href="https://t.me" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-            <svg class="icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            Написать в Telegram
-          </a>
-        </div>
-      </div>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
 
-      <div class="footer-bottom">
-        <div>&copy; <span id="current-year"></span> Александр Волков. Все права защищены.</div>
-        <div>Built with Semantic HTML5, Pure Modern CSS &amp; Vanilla JS.</div>
-      </div>
-    </div>
-  </footer>
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
 
-  <script>
-    // Theme Switch Logic
-    const themeBtn = document.getElementById('theme-btn');
-    const sunIcon = themeBtn.querySelector('.icon-sun');
-    const moonIcon = themeBtn.querySelector('.icon-moon');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
 
-    function updateIcons(theme) {
-      if (theme === 'dark') {
-        sunIcon.style.display = 'block';
-        moonIcon.style.display = 'none';
-      } else {
-        sunIcon.style.display = 'none';
-        moonIcon.style.display = 'block';
-      }
-    }
-
-    updateIcons(document.documentElement.getAttribute('data-theme'));
-
-    themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      updateIcons(next);
-    });
-
-    // Copy Email to Clipboard
-    const copyBtn = document.getElementById('copy-btn');
-    const emailAddress = document.getElementById('email-address').textContent;
-
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(emailAddress);
-        const originalText = copyBtn.textContent;
-        copyBtn.textContent = 'Copied!';
-        copyBtn.style.borderColor = 'var(--accent)';
-        copyBtn.style.color = 'var(--accent)';
-        setTimeout(() => {
-          copyBtn.textContent = originalText;
-          copyBtn.style.borderColor = '';
-          copyBtn.style.color = '';
-        }, 2000);
-      } catch (err) {
-        window.location.href = `mailto:${emailAddress}`;
-      }
-    });
-
-    // Dynamic Copyright Year
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-  </script>
+        // Contact Form Simple Validation & Submit Simulation
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Спасибо за сообщение! Я свяжусь с вами в ближайшее время.');
+            contactForm.reset();
+        });
+    </script>
 </body>
 </html>
