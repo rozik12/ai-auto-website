@@ -1,62 +1,104 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Александр Волков — Lead Software Architect & Full-Stack Engineer</title>
-  <meta name="description" content="Портфолио главного архитектора и full-stack инженера. Проектирование высоконагруженных систем, распределенная микросервисная архитектура и безупречный UX/UI.">
-  <meta name="keywords" content="Software Architect, Full-Stack Engineer, System Design, React, Go, Node.js, Kubernetes, High-Load">
-  <meta name="author" content="Александр Волков">
-  <meta name="theme-color" content="#000000">
+  
+  <!-- SEO & Open Graph -->
+  <title>Алекс Смирнов — Senior Fullstack Developer &amp; UI/UX Enthusiast</title>
+  <meta name="description" content="Портфолио Senior Fullstack разработчика. Создаю масштабируемые веб-приложения и современные интерфейсы с безупречным UX.">
+  <meta name="keywords" content="Fullstack, Frontend, Backend, React, Node.js, TypeScript, Next.js, Portfolio, Веб-разработчик">
+  <meta name="author" content="Алекс Смирнов">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfolio-production-ready.vercel.app/">
+  <meta property="og:title" content="Алекс Смирнов | Senior Fullstack Developer">
+  <meta property="og:description" content="Масштабируемые веб-приложения с безупречным пользовательским опытом. Посмотрите мои кейсы!">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop">
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="profile">
-  <meta property="og:url" content="https://volkov.tech/">
-  <meta property="og:title" content="Александр Волков — Lead Software Architect & Full-Stack Engineer">
-  <meta property="og:description" content="Строю масштабируемые системы и эстетичные веб-интерфейсы. Экспертиза в распределенных системах и High-Load.">
-  <meta property="og:image" content="https://volkov.tech/assets/og-cover.png">
-
-  <!-- Twitter Card -->
+  <!-- Twitter Meta -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@volkov_arch">
-  <meta name="twitter:title" content="Александр Волков — Lead Software Architect">
-  <meta name="twitter:description" content="Строю масштабируемые системы и эстетичные веб-интерфейсы.">
-  <meta name="twitter:image" content="https://volkov.tech/assets/og-cover.png">
+  <meta name="twitter:title" content="Алекс Смирнов | Senior Fullstack Developer">
+  <meta name="twitter:description" content="Масштабируемые веб-приложения с безупречным пользовательским опытом.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop">
 
-  <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Александр Волков",
-    "jobTitle": "Lead Software Architect & Full-Stack Engineer",
-    "url": "https://volkov.tech",
-    "sameAs": [
-      "https://github.com",
-      "https://linkedin.com",
-      "https://t.me"
-    ],
-    "knowsAbout": ["Distributed Systems", "Cloud Native", "React", "Node.js", "Go", "Kubernetes", "High-Load Architecture"]
-  }
-  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>">
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <style>
+    /* ==========================================================================
+       1. CSS Variables & Design Tokens
+       ========================================================================== */
     :root {
-      --bg: #000000;
-      --surface: #09090b;
-      --surface-hover: #121215;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-focus: rgba(255, 255, 255, 0.25);
-      --text: #ededed;
-      --text-muted: #88888e;
-      --accent-lime: #a3e635;
-      --accent-cyan: #38bdf8;
-      --glow: rgba(163, 230, 53, 0.12);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      --transition-base: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: 'Syne', sans-serif;
+
+      /* Dark Theme (Default) */
+      --bg-primary: #0b0f19;
+      --bg-surface: #131b2e;
+      --bg-surface-glass: rgba(19, 27, 46, 0.75);
+      --bg-surface-elevated: #1e293b;
+      --bg-card: rgba(30, 41, 59, 0.7);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-color-hover: rgba(99, 102, 241, 0.4);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-glow: rgba(99, 102, 241, 0.25);
+      --secondary: #10b981;
+      --accent: #8b5cf6;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+      --shadow-primary: 0 8px 30px rgba(99, 102, 241, 0.35);
+
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+      --container-max: 1200px;
     }
 
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-glass: rgba(255, 255, 255, 0.85);
+      --bg-surface-elevated: #f1f5f9;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --border-color: rgba(0, 0, 0, 0.08);
+      --border-color-hover: rgba(99, 102, 241, 0.5);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-glow: rgba(79, 70, 229, 0.15);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.12);
+      --shadow-primary: 0 8px 30px rgba(79, 70, 229, 0.25);
+    }
+
+    /* ==========================================================================
+       2. Base & Reset
+       ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -64,166 +106,339 @@
     }
 
     html {
-      color-scheme: dark;
-      text-size-adjust: 100%;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
       line-height: 1.6;
       overflow-x: hidden;
-      selection-background-color: var(--accent-lime);
-      selection-color: #000;
+      transition: background-color var(--transition-normal), color var(--transition-normal);
+      position: relative;
     }
 
-    ::selection {
-      background: var(--accent-lime);
-      color: #000;
+    /* Background Ambient Gradients */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.05) 40%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
     }
 
     a {
       color: inherit;
       text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      border: none;
+      outline: none;
+      background: none;
     }
 
     button {
-      font: inherit;
-      border: none;
-      background: none;
       cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
     }
 
     .container {
       width: 100%;
-      max-width: 1200px;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    /* Фоновый холст */
-    #hero-canvas {
-      position: absolute;
+    section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 5vw + 1rem, 4.25rem);
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: clamp(1.85rem, 3vw + 1rem, 2.75rem);
+      letter-spacing: -0.015em;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 60px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      background: var(--primary-glow);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      margin-bottom: 16px;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .section-description {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-top: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff !important;
+      box-shadow: var(--shadow-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 35px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface);
+      border-color: var(--border-color-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       3. Header & Navigation
+       ========================================================================== */
+    .header {
+      position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.6;
+      right: 0;
+      z-index: 1000;
+      transition: background-color var(--transition-normal), backdrop-filter var(--transition-normal), border-color var(--transition-normal), padding var(--transition-fast);
+      padding: 20px 0;
     }
 
-    /* Фоновый радиальный градиент */
-    .ambient-glow {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
-      top: -100px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-      z-index: 0;
+    .header.scrolled {
+      background-color: var(--bg-surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 0;
+      box-shadow: var(--shadow-sm);
     }
 
-    /* Sticky Navigation Header */
-    .header-wrapper {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: center;
-      padding: 1rem 1.5rem;
-      transition: var(--transition-base);
-    }
-
-    .header-nav {
-      width: 100%;
-      max-width: 1000px;
+    .nav-container {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.75rem 1.25rem;
-      border-radius: 9999px;
-      background: rgba(10, 10, 12, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.5);
-      transition: border-color var(--transition-base), background var(--transition-base);
     }
 
-    .header-nav:hover {
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-
-    .nav-brand {
+    .brand-logo {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      font-size: 1rem;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--text-primary);
     }
 
-    .nav-monogram {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #27272a, #09090b);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent-lime);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
     }
 
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 1.75rem;
+      gap: 32px;
       list-style: none;
     }
 
     .nav-link {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      transition: color var(--transition-base);
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
     }
 
-    .nav-link:hover, .nav-link:focus-visible {
-      color: #fff;
-      outline: none;
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width var(--transition-fast);
+      border-radius: 2px;
     }
 
-    .status-badge {
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .theme-toggle {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-color-hover);
+      transform: rotate(15deg);
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .theme-icon-sun { display: none; }
+    [data-theme="light"] .theme-icon-sun { display: block; }
+    [data-theme="light"] .theme-icon-moon { display: none; }
+
+    .mobile-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: transparent;
+      padding: 6px;
+    }
+
+    .mobile-burger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    /* ==========================================================================
+       4. Hero Section
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 140px;
+      padding-bottom: 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.3rem 0.75rem;
-      background: rgba(163, 230, 53, 0.05);
-      border: 1px solid rgba(163, 230, 53, 0.2);
-      border-radius: 9999px;
-      font-size: 0.75rem;
+      gap: 8px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
       font-weight: 500;
-      color: #d9f99d;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
     }
 
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      background-color: var(--accent-lime);
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--secondary);
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent-lime);
-      animation: pulse 2s infinite ease-in-out;
+      box-shadow: 0 0 12px var(--secondary);
+      animation: pulse 2s infinite;
     }
 
     @keyframes pulse {
@@ -231,1089 +446,1430 @@
       50% { opacity: 0.4; transform: scale(0.85); }
     }
 
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      border-radius: 9999px;
-      background: #ffffff;
-      color: #000000;
-      transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
-      white-space: nowrap;
-    }
-
-    .cta-btn:hover {
-      background: #e4e4e7;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
-    }
-
-    /* Hero Section */
-    .hero-section {
-      position: relative;
-      min-height: 85vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 6rem 1.5rem 4rem;
-      z-index: 1;
-    }
-
-    .hero-content {
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      font-size: 0.8125rem;
-      color: var(--accent-cyan);
-      margin-bottom: 2rem;
-      backdrop-filter: blur(8px);
-    }
-
-    .hero-title {
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-      margin-bottom: 1.5rem;
-      background: linear-gradient(180deg, #ffffff 40%, rgba(255, 255, 255, 0.55) 100%);
+    .hero-title span {
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-subtitle {
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
-      color: var(--text-muted);
-      max-width: 680px;
-      line-height: 1.6;
-      margin-bottom: 2.5rem;
+      font-size: clamp(1.05rem, 1.2vw + 0.5rem, 1.25rem);
+      color: var(--text-secondary);
+      margin: 24px 0 36px;
+      max-width: 540px;
+      line-height: 1.7;
     }
 
-    .hero-actions {
+    .hero-cta {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 16px;
       flex-wrap: wrap;
+    }
+
+    /* Hero Avatar Graphic & Floating Badges */
+    .hero-visual {
+      position: relative;
+      display: flex;
       justify-content: center;
-    }
-
-    .btn-secondary {
-      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: #fff;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      backdrop-filter: blur(8px);
-      transition: background var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.2);
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.75rem;
-      border-radius: 9999px;
-      background: #ffffff;
-      color: #000;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      transition: background var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
-    }
-
-    .btn-primary:hover {
-      background: #f4f4f5;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(255, 255, 255, 0.15);
-    }
-
-    /* Bento Grid Section */
-    .section-title-wrap {
-      margin-bottom: 3rem;
-      text-align: left;
-    }
-
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      color: var(--accent-lime);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
-    .section-title {
-      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 7rem;
-    }
-
-    .bento-card {
+    .visual-wrapper {
       position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 2rem;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color var(--transition-base), transform var(--transition-base);
+      width: 360px;
+      height: 360px;
     }
 
-    /* Dynamic Cursor Spotlight */
-    .bento-card::before {
-      content: "";
+    .visual-glow {
       position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        500px circle at var(--mouse-x, 0) var(--mouse-y, 0),
-        rgba(255, 255, 255, 0.06),
-        transparent 40%
-      );
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+      inset: -20px;
+      background: conic-gradient(from 180deg at 50% 50%, #6366f1 0deg, #ec4899 180deg, #6366f1 360deg);
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.45;
+      animation: spin 20s linear infinite;
     }
 
-    .bento-card:hover::before {
-      opacity: 1;
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
     }
 
-    .bento-card:hover {
-      border-color: rgba(255, 255, 255, 0.18);
-      transform: translateY(-2px);
-    }
-
-    .bento-card-1 { grid-column: span 7; }
-    .bento-card-2 { grid-column: span 5; }
-    .bento-card-3 { grid-column: span 5; }
-    .bento-card-4 { grid-column: span 7; }
-
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .metric-value {
-      font-size: clamp(2rem, 3vw, 2.75rem);
-      font-weight: 800;
-      font-family: var(--font-mono);
-      letter-spacing: -0.04em;
-      color: #fff;
-      line-height: 1.1;
-    }
-
-    .metric-label {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      margin-top: 0.4rem;
-    }
-
-    /* Stack Pills */
-    .stack-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1.5rem;
-    }
-
-    .tech-pill {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 0.35rem 0.8rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: #d4d4d8;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .tech-pill svg {
-      width: 14px;
-      height: 14px;
-      fill: currentColor;
-    }
-
-    /* Live Clock Widget */
-    .clock-widget {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 1.5rem;
-      background: rgba(0, 0, 0, 0.4);
-      padding: 1.25rem 1.75rem;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-    }
-
-    .clock-digital {
-      font-family: var(--font-mono);
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--accent-lime);
-      letter-spacing: -0.02em;
-    }
-
-    .clock-tz {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      text-align: right;
-    }
-
-    /* Architecture Principle Quote */
-    .arch-quote {
-      font-size: 1.25rem;
-      line-height: 1.5;
-      font-weight: 500;
-      color: #fafafa;
+    .avatar-mask {
       position: relative;
-      margin: auto 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--bg-surface-elevated);
+      box-shadow: var(--shadow-lg);
+      background-color: var(--bg-surface);
     }
 
-    .arch-quote span {
-      color: var(--accent-cyan);
+    .avatar-mask img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform var(--transition-slow);
     }
 
-    /* Featured Projects Section */
-    .projects-container {
+    .visual-wrapper:hover .avatar-mask img {
+      transform: scale(1.08);
+    }
+
+    /* Floating Tech Badges */
+    .floating-badge {
+      position: absolute;
       display: flex;
-      flex-direction: column;
-      gap: 3rem;
-      margin-bottom: 7rem;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      z-index: 2;
+      animation: float 4s ease-in-out infinite alternate;
+    }
+
+    .badge-react { top: 15px; left: -25px; animation-delay: 0s; }
+    .badge-node  { bottom: 25px; left: -10px; animation-delay: 1.2s; }
+    .badge-ts    { top: 40px; right: -30px; animation-delay: 2s; }
+    .badge-next  { bottom: 20px; right: -15px; animation-delay: 2.8s; }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-12px); }
+    }
+
+    /* ==========================================================================
+       5. About & Counters Section
+       ========================================================================== */
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .counters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .counter-item {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: center;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .counter-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-color-hover);
+    }
+
+    .counter-number {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .counter-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       6. Skills Section
+       ========================================================================== */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .skill-category {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      backdrop-filter: blur(8px);
+      transition: border-color var(--transition-fast);
+    }
+
+    .skill-category:hover {
+      border-color: var(--border-color-hover);
+    }
+
+    .skill-category-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .category-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--primary-glow);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .category-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .skill-items {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .skill-chip {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .skill-chip:hover {
+      transform: translateY(-2px);
+      background: var(--bg-surface);
+      border-color: var(--primary);
+    }
+
+    .skill-chip svg {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       7. Featured Projects Section
+       ========================================================================== */
+    .project-filters {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-fast);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 32px;
     }
 
     .project-card {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      transition: border-color var(--transition-base), transform var(--transition-base);
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
     }
 
     .project-card:hover {
-      border-color: rgba(255, 255, 255, 0.18);
-      transform: translateY(-3px);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-color-hover);
     }
 
-    .project-info {
-      padding: 3rem;
+    .project-preview {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      background: var(--bg-surface-elevated);
+    }
+
+    .project-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .project-card:hover .project-preview img {
+      transform: scale(1.08);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(11, 15, 25, 0.8) 100%);
+    }
+
+    .project-content {
+      padding: 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .project-tag {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent-lime);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.5rem;
+      flex-grow: 1;
     }
 
     .project-title {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.25rem;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: var(--text-primary);
     }
 
-    .project-summary {
+    .project-description {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .project-tags {
       display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
-    .summary-item strong {
-      color: var(--text);
+    .project-tag {
+      font-size: 0.75rem;
       font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
     }
 
     .project-links {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 18px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 18px;
     }
 
-    .project-visual {
-      background: #0f0f12;
-      border-left: 1px solid var(--border);
-      display: flex;
+    .project-link {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .mockup-window {
-      width: 100%;
-      height: 100%;
-      min-height: 280px;
-      border-radius: 12px;
-      background: #000;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .mockup-header {
-      height: 32px;
-      background: #18181b;
-      display: flex;
-      align-items: center;
-      padding: 0 12px;
       gap: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .mockup-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #3f3f46;
-    }
-
-    .mockup-body {
-      flex: 1;
-      padding: 1.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      background: linear-gradient(180deg, #050507 0%, #000000 100%);
-    }
-
-    .code-accent { color: var(--accent-cyan); }
-    .code-success { color: var(--accent-lime); }
-
-    /* Proof / Metrics / Logos */
-    .proof-section {
-      margin-bottom: 7rem;
-      padding: 3rem;
-      border-radius: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .proof-quote-wrapper {
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .proof-quote {
-      font-size: 1.25rem;
-      font-style: italic;
-      color: #d4d4d8;
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-
-    .proof-author {
-      font-size: 0.9375rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: #fff;
+      color: var(--text-primary);
     }
 
-    .proof-role {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
+    .project-link:hover {
+      color: var(--primary);
     }
 
-    /* Footer / CTA Section */
-    .footer-cta {
-      padding: 6rem 0 3rem;
-      border-top: 1px solid var(--border);
-      position: relative;
-    }
-
-    .footer-card {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 5rem;
-    }
-
-    .footer-heading {
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      margin-bottom: 1.5rem;
-      line-height: 1.1;
-    }
-
-    .footer-sub {
-      color: var(--text-muted);
-      font-size: 1.125rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .contact-action-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .copy-email-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.85rem 1.75rem;
-      border-radius: 9999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      transition: border-color var(--transition-base), transform var(--transition-base), background var(--transition-base);
-    }
-
-    .copy-email-btn:hover {
-      border-color: rgba(255, 255, 255, 0.3);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .copy-email-btn svg {
+    .project-link svg {
       width: 16px;
       height: 16px;
-      stroke: currentColor;
     }
 
-    .footer-bottom {
+    /* ==========================================================================
+       8. Experience Timeline
+       ========================================================================== */
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 7px;
+      width: 2px;
+      background: var(--border-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -32px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg-primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    }
+
+    .timeline-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(8px);
+      transition: border-color var(--transition-fast);
+    }
+
+    .timeline-content:hover {
+      border-color: var(--border-color-hover);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timeline-role {
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
+
+    .timeline-company {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .timeline-period {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg-surface-elevated);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+    }
+
+    .timeline-body {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .timeline-achievements {
+      margin-top: 12px;
+      padding-left: 20px;
+    }
+
+    .timeline-achievements li {
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       9. Contact & Footer Section
+       ========================================================================== */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: flex-start;
+    }
+
+    .contact-info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin: 32px 0;
+    }
+
+    .contact-method-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.8125rem;
+      gap: 16px;
+    }
+
+    .contact-method-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .contact-method-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .contact-method-details h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-method-details a {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .contact-method-details a:hover {
+      color: var(--primary);
     }
 
     .social-links {
       display: flex;
-      align-items: center;
-      gap: 1.5rem;
+      gap: 12px;
+      margin-top: 32px;
     }
 
     .social-link {
-      color: var(--text-muted);
-      transition: color var(--transition-base);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
     }
 
     .social-link:hover {
+      background: var(--primary);
       color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
     }
 
-    .vitals-indicator {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent-lime);
+    .social-link svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Contact Form */
+    .contact-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      backdrop-filter: blur(8px);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all var(--transition-fast);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .form-control.error {
+      border-color: #ef4444;
+    }
+
+    .error-hint {
+      color: #ef4444;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .form-control.error + .error-hint {
+      display: block;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      background: var(--bg-surface);
     }
 
     /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #18181b;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      padding: 0.75rem 1.5rem;
-      border-radius: 9999px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      font-size: 0.875rem;
-      font-weight: 500;
+      bottom: 30px;
+      right: 30px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--secondary);
+      color: var(--text-primary);
+      padding: 16px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 12px;
+      z-index: 9999;
+      transform: translateY(150%);
       opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      z-index: 1000;
+      transition: transform var(--transition-normal), opacity var(--transition-normal);
     }
 
-    .toast.active {
-      transform: translateX(-50%) translateY(0);
+    .toast.show {
+      transform: translateY(0);
       opacity: 1;
-      visibility: visible;
     }
 
-    /* Accessibility Focus Visible */
-    :focus-visible {
-      outline: 2px solid var(--accent-cyan);
-      outline-offset: 4px;
+    .toast-icon {
+      color: var(--secondary);
     }
 
-    /* Responsive Queries */
+    /* ==========================================================================
+       10. Responsive Design
+       ========================================================================== */
     @media (max-width: 992px) {
-      .bento-card-1, .bento-card-2, .bento-card-3, .bento-card-4 {
-        grid-column: span 12;
-      }
-      .project-card {
+      .hero-grid {
         grid-template-columns: 1fr;
+        text-align: center;
+        gap: 60px;
       }
-      .project-visual {
-        border-left: none;
-        border-top: 1px solid var(--border);
-        min-height: 240px;
-      }
-    }
 
-    @media (max-width: 640px) {
-      .nav-menu {
-        display: none;
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
       }
-      .metric-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-      .hero-actions {
-        width: 100%;
-        flex-direction: column;
-      }
-      .btn-primary, .btn-secondary {
-        width: 100%;
+
+      .hero-cta {
         justify-content: center;
       }
-      .project-info {
-        padding: 1.75rem;
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
       }
-      .footer-bottom {
+
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 70px 0;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        background: var(--bg-surface);
+        border-left: 1px solid var(--border-color);
         flex-direction: column;
-        align-items: flex-start;
+        justify-content: center;
+        gap: 24px;
+        transition: right var(--transition-normal);
+        z-index: 1001;
+        padding: 40px;
+      }
+
+      .nav-menu.open {
+        right: 0;
+      }
+
+      .mobile-burger {
+        display: flex;
+        z-index: 1002;
+      }
+
+      .visual-wrapper {
+        width: 280px;
+        height: 280px;
+      }
+
+      .badge-react { top: 0; left: -10px; }
+      .badge-ts { top: 10px; right: -15px; }
+
+      .counters-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card, .contact-info-card, .contact-form-card {
+        padding: 28px 20px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Background Ambient Glow & Canvas -->
-  <div class="ambient-glow" aria-hidden="true"></div>
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-
-  <!-- Sticky Navigation Header -->
-  <div class="header-wrapper">
-    <header class="header-nav" role="banner">
-      <a href="#hero" class="nav-brand" aria-label="На главную">
-        <div class="nav-monogram">AV</div>
-        <span>volkov.tech</span>
+  <!-- ==========================================================================
+       Header / Navigation
+       ========================================================================== -->
+  <header class="header" id="header">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo" aria-label="На главную">
+        <div class="brand-badge">АС</div>
+        <span>Alex.dev</span>
       </a>
 
-      <nav aria-label="Основная навигация">
-        <ul class="nav-menu">
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
           <li><a href="#about" class="nav-link">Обо мне</a></li>
-          <li><a href="#skills" class="nav-link">Стек</a></li>
+          <li><a href="#skills" class="nav-link">Навыки</a></li>
           <li><a href="#projects" class="nav-link">Проекты</a></li>
+          <li><a href="#experience" class="nav-link">Опыт</a></li>
           <li><a href="#contact" class="nav-link">Контакты</a></li>
         </ul>
       </nav>
 
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        <div class="status-badge" title="Открыт к предложениям">
-          <span class="status-dot"></span>
-          <span>Available for work</span>
-        </div>
-        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="cta-btn" aria-label="Связаться в Telegram">
-          <span>Связаться</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
-        </a>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тему оформления">
+          <!-- Moon Icon -->
+          <svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <!-- Sun Icon -->
+          <svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.85rem;">Связаться</a>
+
+        <button class="mobile-burger" id="burger-btn" aria-label="Открыть мобильное меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
-    </header>
-  </div>
+    </div>
+  </header>
 
   <main>
-    <!-- Hero Section -->
-    <section id="hero" class="hero-section" aria-label="Введение">
-      <div class="hero-content">
-        <div class="badge-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span>Full-Stack Architect & Engineering Lead</span>
-        </div>
-        <h1 class="hero-title">Строю масштабируемые системы и эстетичные веб-интерфейсы</h1>
-        <p class="hero-subtitle">
-          10+ лет опыта в разработке распределенных отказоустойчивых сервисов и фронтенд-архитектуры корпоративного уровня. Превращаю сложные бизнес-требования в элегантный, поддерживаемый код.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn-primary">
-            <span>Смотреть проекты</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#cv" class="btn-secondary" id="download-cv" aria-label="Скачать резюме">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            <span>Скачать CV (PDF)</span>
-          </a>
-        </div>
-      </div>
-    </section>
+    <!-- ==========================================================================
+         Hero Section
+         ========================================================================== -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>Доступен для новых проектов и вызовов</span>
+          </div>
 
-    <!-- Bento Grid Section: About & Stack -->
-    <section id="about" class="container" style="padding-top: 4rem;" aria-label="Обо мне и стек">
-      <div class="section-title-wrap">
-        <span class="section-eyebrow">Overview</span>
-        <h2 class="section-title">Инженерия, метрики и архитектура</h2>
-      </div>
+          <h1 class="hero-title">
+            Привет, я Алекс — <span>Senior Fullstack Developer</span> &amp; UI/UX enthusiast
+          </h1>
 
-      <div class="bento-grid">
-        <!-- Плитка 1: Опыт и метрики -->
-        <article class="bento-card bento-card-1" tabindex="0">
-          <div>
-            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Производительность и Масштаб</h3>
-            <p style="color: var(--text-muted); font-size: 0.9375rem;">
-              Фокусируюсь на high-load системах, SLA 99.99% и сокращении Time to Market для сложных enterprise-продуктов.
-            </p>
-          </div>
-          <div class="metric-grid">
-            <div>
-              <div class="metric-value">99.99%</div>
-              <div class="metric-label">Uptime в production</div>
-            </div>
-            <div>
-              <div class="metric-value">50+</div>
-              <div class="metric-label">Запущенных проектов</div>
-            </div>
-            <div>
-              <div class="metric-value">&lt; 40ms</div>
-              <div class="metric-label">P99 Server Latency</div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Плитка 2: Стек -->
-        <article class="bento-card bento-card-2" id="skills" tabindex="0">
-          <div>
-            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Технологический арсенал</h3>
-            <p style="color: var(--text-muted); font-size: 0.9375rem;">Инструменты для бескомпромиссного качества решений.</p>
-          </div>
-          <div class="stack-tags">
-            <span class="tech-pill">TypeScript</span>
-            <span class="tech-pill">React / Next.js</span>
-            <span class="tech-pill">Node.js</span>
-            <span class="tech-pill">Go</span>
-            <span class="tech-pill">PostgreSQL</span>
-            <span class="tech-pill">Redis</span>
-            <span class="tech-pill">Kafka</span>
-            <span class="tech-pill">Docker / K8s</span>
-            <span class="tech-pill">GraphQL / gRPC</span>
-            <span class="tech-pill">Tailwind CSS</span>
-          </div>
-        </article>
-
-        <!-- Плитка 3: Архитектурный манифест -->
-        <article class="bento-card bento-card-3" tabindex="0">
-          <h3 style="font-size: 0.8125rem; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase;">Архитектурный манифест</h3>
-          <div class="arch-quote">
-            «Простота — необходимое условие надежности. <span>Clean Architecture</span>, строгая типизация и наблюдаемость (Observability) на каждом уровне.»
-          </div>
-          <div style="font-size: 0.8125rem; color: var(--text-muted); font-family: var(--font-mono);">
-            Zero Tech Debt Philosophy
-          </div>
-        </article>
-
-        <!-- Плитка 4: Часовой пояс и локация -->
-        <article class="bento-card bento-card-4" tabindex="0">
-          <div>
-            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Локация и Доступность</h3>
-            <p style="color: var(--text-muted); font-size: 0.9375rem;">
-              Готов к синхронной работе в таймзонах UTC+0 ... UTC+4. Полная автономность и асинхронные рабочие процессы.
-            </p>
-          </div>
-          <div class="clock-widget">
-            <div>
-              <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-family: var(--font-mono); display: block;">Local Time</span>
-              <div class="clock-digital" id="local-clock">00:00:00</div>
-            </div>
-            <div class="clock-tz">
-              <strong style="color: #fff; display: block;">Москва / Europe</strong>
-              <span>UTC +03:00</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Featured Projects Section -->
-    <section id="projects" class="container" aria-label="Избранные проекты">
-      <div class="section-title-wrap">
-        <span class="section-eyebrow">Case Studies</span>
-        <h2 class="section-title">Избранные проекты</h2>
-      </div>
-
-      <div class="projects-container">
-        <!-- Project 1 -->
-        <article class="project-card">
-          <div class="project-info">
-            <div>
-              <div class="project-tag">Fintech / High-Load</div>
-              <h3 class="project-title">Nexus Core Banking Dashboard</h3>
-              <div class="project-summary">
-                <div class="summary-item"><strong>Проблема:</strong> Высокая задержка при рендеринге 100k+ транзакций в реальном времени, сбои при пиковых нагрузках.</div>
-                <div class="summary-item"><strong>Решение:</strong> Разработал виртуализированный микрофронтенд с WebSockets-шиной и промежуточным кешированием на Go / Redis.</div>
-                <div class="summary-item"><strong>Результат:</strong> LCP снижен до 0.8с, стабильная обработка 25k RPS без просадок FPS интерфейса.</div>
-              </div>
-              <div class="stack-tags" style="margin-top: 0; margin-bottom: 2rem;">
-                <span class="tech-pill">Next.js 14</span>
-                <span class="tech-pill">Go</span>
-                <span class="tech-pill">Redis Streams</span>
-                <span class="tech-pill">TimescaleDB</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8125rem;" aria-label="GitHub исходный код Nexus Core">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                <span>Code</span>
-              </a>
-              <a href="#" class="btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.8125rem;" aria-label="Демо проекта Nexus Core">
-                <span>Live Demo</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="project-visual">
-            <div class="mockup-window" aria-hidden="true">
-              <div class="mockup-header">
-                <span class="mockup-dot"></span>
-                <span class="mockup-dot"></span>
-                <span class="mockup-dot"></span>
-              </div>
-              <div class="mockup-body">
-                <div><span class="code-accent">$</span> nexusctl cluster status</div>
-                <div>Status: <span class="code-success">HEALTHY</span> (Nodes: 12, Pods: 94)</div>
-                <div>Transactions/sec: <span class="code-accent">24,892 RPS</span></div>
-                <div>Avg latency: <span class="code-success">18.4ms</span> | P99: 38.2ms</div>
-                <div style="margin-top: 1rem; border-top: 1px dashed var(--border); padding-top: 0.5rem;">
-                  > WebSocket cluster connected: node-eu-central-1<br>
-                  > Memory usage: 4.2GB / 32GB (No memory leaks)
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="project-card">
-          <div class="project-info">
-            <div>
-              <div class="project-tag">Developer Tools / SaaS</div>
-              <h3 class="project-title">Aether Observability Platform</h3>
-              <div class="project-summary">
-                <div class="summary-item"><strong>Проблема:</strong> Медленный поиск по распределенным логам терабайтного объема, громоздкий интерфейс.</div>
-                <div class="summary-item"><strong>Решение:</strong> Спроектировал column-store хранилище на ClickHouse с легковесным UI на SvelteKit и WebGL-рендером графиков.</div>
-                <div class="summary-item"><strong>Результат:</strong> Запросы выполняются в 12 раз быстрее (sub-second queries), сокращение расходов на инфраструктуру на 35%.</div>
-              </div>
-              <div class="stack-tags" style="margin-top: 0; margin-bottom: 2rem;">
-                <span class="tech-pill">TypeScript</span>
-                <span class="tech-pill">ClickHouse</span>
-                <span class="tech-pill">Rust</span>
-                <span class="tech-pill">WebGL</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8125rem;" aria-label="GitHub исходный код Aether">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                <span>Code</span>
-              </a>
-              <a href="#" class="btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.8125rem;" aria-label="Демо проекта Aether">
-                <span>Live Demo</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="project-visual">
-            <div class="mockup-window" aria-hidden="true">
-              <div class="mockup-header">
-                <span class="mockup-dot"></span>
-                <span class="mockup-dot"></span>
-                <span class="mockup-dot"></span>
-              </div>
-              <div class="mockup-body">
-                <div><span class="code-accent">SELECT</span> count(*), quantiles(0.99)(duration)</div>
-                <div><span class="code-accent">FROM</span> telemetry.spans</div>
-                <div><span class="code-accent">WHERE</span> timestamp > now() - INTERVAL 1 HOUR</div>
-                <div style="margin-top: 1rem; color: #fff;">
-                  > Processed 1.48B rows in <span class="code-success">0.12s</span> (12.3 GB/s)
-                </div>
-                <div style="color: var(--accent-lime)">[OK] Query cache hit ratio: 94.2%</div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Proof & Metrics Section -->
-    <section class="container" style="margin-bottom: 7rem;" aria-label="Отзывы и рекомендации">
-      <div class="proof-section">
-        <div class="proof-quote-wrapper">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="rgba(255,255,255,0.1)" style="margin-bottom: 1.5rem;" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-          <blockquote class="proof-quote">
-            «Александр — редкий тип архитектора, который видит проект сквозь все уровни абстракции: от низкоуровневых протоколов и оптимизации запросов к базам до субпиксельной точности интерфейса. Под его руководством мы сократили TTM на 40%.»
-          </blockquote>
-          <div class="proof-author">Дмитрий Романов</div>
-          <div class="proof-role">CTO, Global FinTech Solutions</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer & Contact CTA -->
-    <footer id="contact" class="footer-cta" role="contentinfo">
-      <div class="container">
-        <div class="footer-card">
-          <span class="section-eyebrow">Get In Touch</span>
-          <h2 class="footer-heading">Есть сложная задача?<br>Давайте создадим решение.</h2>
-          <p class="footer-sub">
-            Открыт к предложениям роли Lead Architect, консультациям по аудиту производительности и разработке ключевых цифровых продуктов.
+          <p class="hero-subtitle">
+            Создаю высоконагруженные веб-приложения и масштабируемые облачные сервисы с бескомпромиссным вниманием к эстетике, скорости и чистоте кода.
           </p>
 
-          <div class="contact-action-bar">
-            <button class="copy-email-btn" id="copy-email" aria-label="Скопировать адрес электронной почты">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span id="email-text">alexander@volkov.tech</span>
-            </button>
-            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn-primary" aria-label="Написать напрямую в Telegram">
-              <span>Написать в Telegram</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              Смотреть кейсы
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+            
+            <a href="#resume" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              Скачать резюме (.PDF)
             </a>
           </div>
         </div>
 
-        <div class="footer-bottom">
-          <div>
-            © <span id="current-year"></span> Александр Волков. All rights reserved.
-          </div>
-          <div class="social-links">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Профиль GitHub">GitHub</a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Профиль LinkedIn">LinkedIn</a>
-            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Профиль Telegram">Telegram</a>
-            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Профиль X (Twitter)">Twitter/X</a>
-          </div>
-          <div class="vitals-indicator" title="Optimized for Core Web Vitals (99+ Score)">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-            <span>CWV 100/100 · 60 FPS</span>
+        <div class="hero-visual">
+          <div class="visual-wrapper">
+            <div class="visual-glow"></div>
+            <div class="avatar-mask">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" alt="Алекс Смирнов" width="400" height="400" loading="eager">
+            </div>
+
+            <!-- Floating Badges -->
+            <div class="floating-badge badge-react">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#61dafb" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(90 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(150 12 12)"></ellipse><circle cx="12" cy="12" r="1.5" fill="#61dafb"></circle></svg>
+              <span>React</span>
+            </div>
+
+            <div class="floating-badge badge-node">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68a063" stroke-width="2"><path d="M12 2L3 7.5v9L12 22l9-5.5v-9L12 2z"></path></svg>
+              <span>Node.js</span>
+            </div>
+
+            <div class="floating-badge badge-ts">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3178c6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 12h4m-2-4v8m5-4a2 2 0 1 0 2 2v-4"></path></svg>
+              <span>TypeScript</span>
+            </div>
+
+            <div class="floating-badge badge-next">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.1 17.5l-6.4-8.8v8.8H9V6.5h1.8l6.3 8.7V6.5h1.7v11z"></path></svg>
+              <span>Next.js</span>
+            </div>
           </div>
         </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- ==========================================================================
+         About Section
+         ========================================================================== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Обо мне</span>
+          <h2>Инженерный подход и внимание к деталям</h2>
+          <p class="section-description">Превращаю сложные бизнес-логики в элегантные, отказоустойчивые веб-решения.</p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                Более 7 лет я разрабатываю коммерческие цифровые платформы: от стартапов ранней стадии до enterprise-систем с миллионным DAU. Мой стек охватывает весь путь создания продукта: системную архитектуру, разработку отказоустойчивых REST/GraphQL API, оптимизацию баз данных и создание плавных интерфейсов с 60 FPS.
+              </p>
+              <p>
+                Я убежден, что великолепный код должен быть не только производительным и масштабируемым, но и легко сопровождаемым. Регулярно применяю Clean Architecture, TDD и актуальные паттерны проектирования.
+              </p>
+            </div>
+
+            <div class="counters-grid">
+              <div class="counter-item">
+                <div class="counter-number" data-target="7">0</div>
+                <div class="counter-label">Лет коммерческого опыта</div>
+              </div>
+              <div class="counter-item">
+                <div class="counter-number" data-target="45">0</div>
+                <div class="counter-label">Успешных проектов</div>
+              </div>
+              <div class="counter-item">
+                <div class="counter-number" data-target="99">0</div>
+                <div class="counter-label">% PageSpeed Insights</div>
+              </div>
+              <div class="counter-item">
+                <div class="counter-number" data-target="1800">0</div>
+                <div class="counter-label">Чашек кофе выпито ☕</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Skills Section
+         ========================================================================== -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Стек технологий</span>
+          <h2>Инструменты, которыми я владею</h2>
+          <p class="section-description">Современный набор технологий для решения задач любой сложности.</p>
+        </div>
+
+        <div class="skills-layout">
+          <!-- Frontend -->
+          <div class="skill-category">
+            <div class="skill-category-header">
+              <div class="category-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <h3>Frontend</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-chip"><span>React / Next.js</span></div>
+              <div class="skill-chip"><span>TypeScript</span></div>
+              <div class="skill-chip"><span>Tailwind CSS</span></div>
+              <div class="skill-chip"><span>Vue.js / Nuxt</span></div>
+              <div class="skill-chip"><span>Redux Toolkit / Zustand</span></div>
+              <div class="skill-chip"><span>HTML5 / Semantic / a11y</span></div>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div class="skill-category">
+            <div class="skill-category-header">
+              <div class="category-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              </div>
+              <h3>Backend</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-chip"><span>Node.js / Express</span></div>
+              <div class="skill-chip"><span>NestJS</span></div>
+              <div class="skill-chip"><span>PostgreSQL / Prisma</span></div>
+              <div class="skill-chip"><span>Redis / Caching</span></div>
+              <div class="skill-chip"><span>GraphQL / REST API</span></div>
+              <div class="skill-chip"><span>Python / FastAPI</span></div>
+            </div>
+          </div>
+
+          <!-- Tools & DevOps -->
+          <div class="skill-category">
+            <div class="skill-category-header">
+              <div class="category-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+              </div>
+              <h3>Tools &amp; DevOps</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-chip"><span>Docker &amp; Compose</span></div>
+              <div class="skill-chip"><span>Git / GitHub Actions</span></div>
+              <div class="skill-chip"><span>AWS / Cloudflare</span></div>
+              <div class="skill-chip"><span>Vite / Webpack</span></div>
+              <div class="skill-chip"><span>Figma (UI/UX)</span></div>
+              <div class="skill-chip"><span>Jest / Cypress</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Featured Works / Portfolio
+         ========================================================================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Портфолио</span>
+          <h2>Избранные проекты</h2>
+          <p class="section-description">Кейсы с фокусом на пользовательский опыт, производительность и архитектуру.</p>
+        </div>
+
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="fullstack">Fullstack</button>
+          <button class="filter-btn" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" data-filter="uiux">UI/UX &amp; Mobile</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card" data-category="fullstack">
+            <div class="project-preview">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Fintech Analytics Platform" loading="lazy">
+              <div class="project-overlay"></div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">FinPulse — Analytics SaaS</h3>
+              <p class="project-description">Комплексная финансовая аналитика в реальном времени с поддержкой WebSocket, интерактивными чартами и ролевой моделью доступа.</p>
+              <div class="project-tags">
+                <span class="project-tag">Next.js 14</span>
+                <span class="project-tag">NestJS</span>
+                <span class="project-tag">PostgreSQL</span>
+                <span class="project-tag">Chart.js</span>
+              </div>
+              <div class="project-links">
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                  Live Demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                  GitHub Code
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card" data-category="frontend">
+            <div class="project-preview">
+              <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800&auto=format&fit=crop" alt="AI Workspace Studio" loading="lazy">
+              <div class="project-overlay"></div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">NeuroFlow — AI Workspace</h3>
+              <p class="project-description">Облачное пространство для генерации контента с помощью LLM-моделей. Моментальный streaming ответов, канбан и кастомный markdown-редактор.</p>
+              <div class="project-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">TypeScript</span>
+                <span class="project-tag">Tailwind</span>
+                <span class="project-tag">OpenAI API</span>
+              </div>
+              <div class="project-links">
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                  Live Demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                  GitHub Code
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card" data-category="uiux">
+            <div class="project-preview">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="E-Commerce Experience" loading="lazy">
+              <div class="project-overlay"></div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Aura — Concept Store</h3>
+              <p class="project-description">Минималистичный интернет-магазин с кинематографичными micro-interactions, 3D-просмотром товаров и PWA-возможностями.</p>
+              <div class="project-tags">
+                <span class="project-tag">Next.js</span>
+                <span class="project-tag">Three.js</span>
+                <span class="project-tag">Stripe</span>
+                <span class="project-tag">Framer Motion</span>
+              </div>
+              <div class="project-links">
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                  Live Demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                  GitHub Code
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Experience Section (Timeline)
+         ========================================================================== -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Карьера</span>
+          <h2>Опыт работы</h2>
+          <p class="section-description">Постоянный профессиональный рост и участие в продуктах с мировым именем.</p>
+        </div>
+
+        <div class="timeline">
+          <!-- Item 1 -->
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Lead Fullstack Engineer</h3>
+                  <div class="timeline-company">Global Cloud Technologies</div>
+                </div>
+                <span class="timeline-period">2022 — Настоящее время</span>
+              </div>
+              <div class="timeline-body">
+                Руковожу распределенной кросс-функциональной командой из 8 инженеров. Перевели монолит на событийно-ориентированную микросервисную архитектуру, что снизило время отклика API на 42%.
+                <ul class="timeline-achievements">
+                  <li>Внедрил CI/CD pipelines, сократив релизный цикл с 2 недель до 2 дней.</li>
+                  <li>Оптимизировал работу базы данных PostgreSQL, справившись с пиковой нагрузкой в 50k RPS.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Senior Frontend Developer</h3>
+                  <div class="timeline-company">Fintech Scaleup Inc.</div>
+                </div>
+                <span class="timeline-period">2020 — 2022</span>
+              </div>
+              <div class="timeline-body">
+                Отвечал за разработку ключевого клиентского веб-банкинга. Спроектировал дизайн-систему на React + Storybook, ускорившую разработку новых фичей на 35%.
+                <ul class="timeline-achievements">
+                  <li>Достиг показателя 99 баллов по Google Lighthouse для ключевых страниц.</li>
+                  <li>Провел успешный аудит доступности (WCAG 2.1 AA compliant).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Fullstack Web Developer</h3>
+                  <div class="timeline-company">Digital Product Agency</div>
+                </div>
+                <span class="timeline-period">2018 — 2020</span>
+              </div>
+              <div class="timeline-body">
+                Реализовал более 15 коммерческих проектов под ключ с использованием Node.js, Express, Vue.js и React. Активно участвовал в пресейлах и коммуникации с заказчиками.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Contact Section
+         ========================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Контакты</span>
+          <h2>Давайте создадим что-то крутое вместе!</h2>
+          <p class="section-description">Готов обсудить новый проект, карьерное предложение или архитектурный консалтинг.</p>
+        </div>
+
+        <div class="contact-container">
+          <!-- Direct Info -->
+          <div class="contact-info-card">
+            <h3>Прямые контакты</h3>
+            <p style="color: var(--text-secondary); margin-top: 8px;">Всегда на связи в мессенджерах и по электронной почте. Отвечаю в течение пары часов.</p>
+
+            <div class="contact-methods">
+              <div class="contact-method-item">
+                <div class="contact-method-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div class="contact-method-details">
+                  <h4>Email</h4>
+                  <a href="mailto:alex.developer@example.com">alex.developer@example.com</a>
+                </div>
+              </div>
+
+              <div class="contact-method-item">
+                <div class="contact-method-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <div class="contact-method-details">
+                  <h4>Телефон</h4>
+                  <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Telegram">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-card">
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="user_name" class="form-label">Ваше имя</label>
+                <input type="text" id="user_name" name="name" class="form-control" placeholder="Иван Иванов" required minlength="2">
+                <div class="error-hint">Пожалуйста, укажите имя (не менее 2 символов)</div>
+              </div>
+
+              <div class="form-group">
+                <label for="user_email" class="form-label">Электронная почта</label>
+                <input type="email" id="user_email" name="email" class="form-control" placeholder="ivan@domain.com" required>
+                <div class="error-hint">Введите корректный адрес электронной почты</div>
+              </div>
+
+              <div class="form-group">
+                <label for="user_message" class="form-label">Сообщение</label>
+                <textarea id="user_message" name="message" class="form-control" placeholder="Расскажите о вашей идее или проекте..." required minlength="10"></textarea>
+                <div class="error-hint">Сообщение должно содержать не менее 10 символов</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <span>Отправить сообщение</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Interactive Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-lime)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-    <span>Email успешно скопирован в буфер!</span>
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Алекс Смирнов. Сделано с душой, вниманием к деталям и любовью к чистому коду.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive">
+    <svg class="toast-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toast-message">Сообщение успешно отправлено! Я свяжусь с вами в ближайшее время.</span>
   </div>
 
+  <!-- ==========================================================================
+       Vanilla JavaScript (Modern ES6+)
+       ========================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      'use strict';
+      // 1. Theme Toggle & LocalStorage Sync
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const rootHtml = document.documentElement;
 
-      // 1. Динамический текущий год в футере
-      const yearEl = document.getElementById('current-year');
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-      }
+      const savedTheme = localStorage.getItem('app-theme') || 'dark';
+      rootHtml.setAttribute('data-theme', savedTheme);
 
-      // 2. Интерактивные часы соискателя (UTC+3)
-      const clockEl = document.getElementById('local-clock');
-      function updateClock() {
-        const now = new Date();
-        const options = {
-          timeZone: 'Europe/Moscow',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false
-        };
-        if (clockEl) {
-          clockEl.textContent = new Intl.DateTimeFormat('ru-RU', options).format(now);
+      themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = rootHtml.getAttribute('data-theme');
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        rootHtml.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('app-theme', nextTheme);
+      });
+
+      // 2. Sticky Header
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
         }
-      }
-      updateClock();
-      setInterval(updateClock, 1000);
+      }, { passive: true });
 
-      // 3. Bento Grid Spotlight Effect (отслеживание курсора)
-      const bentoCards = document.querySelectorAll('.bento-card');
-      bentoCards.forEach(card => {
-        card.addEventListener('pointermove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
+      // 3. Mobile Navigation Menu Toggle
+      const burgerBtn = document.getElementById('burger-btn');
+      const navMenu = document.getElementById('nav-menu');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      burgerBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('open');
+      });
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('open');
         });
       });
 
-      // 4. Копирование Email в кликборд с тостом
-      const copyBtn = document.getElementById('copy-email');
-      const emailText = document.getElementById('email-text');
-      const toast = document.getElementById('toast');
-      let toastTimeout;
+      // 4. Number Counters with Intersection Observer
+      const counterElements = document.querySelectorAll('.counter-number');
+      let countersStarted = false;
 
-      if (copyBtn && emailText && toast) {
-        copyBtn.addEventListener('click', async () => {
-          const email = emailText.textContent.trim();
-          try {
-            await navigator.clipboard.writeText(email);
-            toast.classList.add('active');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-              toast.classList.remove('active');
-            }, 3000);
-          } catch (err) {
-            console.error('Не удалось скопировать email: ', err);
-          }
-        });
-      }
+      const countUp = (el) => {
+        const target = +el.getAttribute('data-target');
+        const duration = 1800;
+        const stepTime = 20;
+        const totalSteps = duration / stepTime;
+        const increment = target / totalSteps;
+        let current = 0;
 
-      // 5. Hero Interactive Background Canvas (Lightweight Particles/Mesh)
-      const canvas = document.getElementById('hero-canvas');
-      if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let particles = [];
-
-        function resize() {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
-        }
-
-        window.addEventListener('resize', resize, { passive: true });
-        resize();
-
-        class Particle {
-          constructor() {
-            this.x = Math.random() * width;
-            this.y = Math.random() * height;
-            this.vx = (Math.random() - 0.5) * 0.3;
-            this.vy = (Math.random() - 0.5) * 0.3;
-            this.radius = Math.random() * 1.2 + 0.5;
-          }
-          update() {
-            this.x += this.vx;
-            this.y += this.vy;
-            if (this.x < 0) this.x = width;
-            if (this.x > width) this.x = 0;
-            if (this.y < 0) this.y = height;
-            if (this.y > height) this.y = 0;
-          }
-          draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
-            ctx.fill();
-          }
-        }
-
-        const particleCount = Math.min(Math.floor(window.innerWidth / 20), 45);
-        for (let i = 0; i < particleCount; i++) {
-          particles.push(new Particle());
-        }
-
-        let animationFrameId;
-        function animate() {
-          ctx.clearRect(0, 0, width, height);
-
-          // Соединительные линии
-          for (let i = 0; i < particles.length; i++) {
-            particles[i].update();
-            particles[i].draw();
-
-            for (let j = i + 1; j < particles.length; j++) {
-              const dx = particles[i].x - particles[j].x;
-              const dy = particles[i].y - particles[j].y;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-
-              if (dist < 110) {
-                ctx.beginPath();
-                ctx.moveTo(particles[i].x, particles[i].y);
-                ctx.lineTo(particles[j].x, particles[j].y);
-                ctx.strokeStyle = `rgba(255, 255, 255, ${0.06 * (1 - dist / 110)})`;
-                ctx.lineWidth = 0.8;
-                ctx.stroke();
-              }
-            }
-          }
-          animationFrameId = requestAnimationFrame(animate);
-        }
-
-        // Пауза анимации если вкладка не активна для 100% Performance
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            cancelAnimationFrame(animationFrameId);
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            el.textContent = target + (target > 50 && target < 100 ? '%' : '+');
+            if (target === 1800) el.textContent = '1.8k+';
+            clearInterval(timer);
           } else {
-            animationFrameId = requestAnimationFrame(animate);
+            el.textContent = Math.floor(current);
+          }
+        }, stepTime);
+      };
+
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !countersStarted) {
+            countersStarted = true;
+            counterElements.forEach(countUp);
           }
         });
+      }, { threshold: 0.5 });
 
-        animate();
-      }
+      const countersSection = document.querySelector('.counters-grid');
+      if (countersSection) counterObserver.observe(countersSection);
 
-      // 6. Smooth Scroll для якорных ссылок
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-          const targetId = this.getAttribute('href');
-          if (targetId === '#') return;
-          const targetElem = document.querySelector(targetId);
-          if (targetElem) {
-            e.preventDefault();
-            targetElem.scrollIntoView({ behavior: 'smooth' });
+      // 5. Portfolio Category Filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filterValue = btn.getAttribute('data-filter');
+
+          projectCards.forEach(card => {
+            const cardCat = card.getAttribute('data-category');
+            if (filterValue === 'all' || cardCat === filterValue) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // 6. Interactive Contact Form with Validation & Feedback Toast
+      const contactForm = document.getElementById('contact-form');
+      const toast = document.getElementById('toast');
+
+      const showToast = (message) => {
+        const toastMsg = document.getElementById('toast-message');
+        if (message) toastMsg.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 4000);
+      };
+
+      // Realtime input validation
+      ['user_name', 'user_email', 'user_message'].forEach(id => {
+        const input = document.getElementById(id);
+        input.addEventListener('input', () => {
+          if (input.checkValidity()) {
+            input.classList.remove('error');
           }
         });
+      });
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        let isValid = true;
+        const nameInput = document.getElementById('user_name');
+        const emailInput = document.getElementById('user_email');
+        const messageInput = document.getElementById('user_message');
+
+        if (!nameInput.checkValidity()) {
+          nameInput.classList.add('error');
+          isValid = false;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailInput.value || !emailRegex.test(emailInput.value)) {
+          emailInput.classList.add('error');
+          isValid = false;
+        }
+
+        if (!messageInput.checkValidity()) {
+          messageInput.classList.add('error');
+          isValid = false;
+        }
+
+        if (isValid) {
+          const submitBtn = contactForm.querySelector('button[type="submit"]');
+          const originalText = submitBtn.innerHTML;
+          
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `<span>Отправка...</span>`;
+
+          // Simulate Async Network Request
+          setTimeout(() => {
+            contactForm.reset();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+            showToast('Спасибо за обращение! Я свяжусь с вами в ближайшее время.');
+          }, 800);
+        }
       });
     });
   </script>
